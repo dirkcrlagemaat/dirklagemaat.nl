@@ -28,10 +28,11 @@
         </dl>
       </section>
       <figure class="case-hero golf-simulator-hero">
-        <object class="golf-interactive-view" data="images/golf-simulator-animation.svg" type="image/svg+xml" width="1100" height="743" tabindex="0" aria-label="Interactive angled view of the two-by-four-metre Golf Simulator mat, with the hole centered on the rear short edge, a side-mounted Seeeduino Lotus LCD, and short connected servo arms. Press the preview button to animate the green.">
-          <p>Interactive product view: rectangular putting mat with raised rough, a rear-centred hole, edge-mounted Lotus and LCD, short servo arms and lower base plate.</p>
+        <div class="golf-preview-toolbar"><button class="golf-preview-control" id="preview-green-control" type="button" aria-controls="golf-simulator-surface" disabled><span class="golf-preview-icon" aria-hidden="true">▶</span><span>Preview a green</span></button></div>
+        <object id="golf-simulator-surface" class="golf-interactive-view" data="images/golf-simulator-animation.svg" type="image/svg+xml" width="1100" height="470" tabindex="0" aria-label="Interactive product render of the Golf Simulator putting mat, support plate, twelve servo motors with lift arms, and edge-mounted Seeeduino Lotus LCD. Press the preview button above to update the angle map from minus 90 to plus 90 degrees, move the arms and render a smooth 3D green surface.">
+          <p>Interactive product render: raised-rough putting mat, perforated support plate, twelve servo motors with connected lift arms, and edge-mounted Lotus and LCD.</p>
         </object>
-        <figcaption>The mat follows a 2 × 4 m proportion, with the hole centred at the rear. Hover or use Tab to inspect a component. Press the red preview button to update the illustrative LCD angles and rotate the twelve arms. The contour count and positions reflect the motor-height pattern, and stay visible until the next preview. The animated readings are a visual concept.</figcaption>
+        <figcaption>The exploded render shows the mat, support plate, servo array and side-mounted Lotus pod. Hover or use Tab to inspect a component. Press Preview a Green to update the illustrative LCD angles from −90° to +90° and rotate the twelve arms to match. All twelve signed servo angles set fixed height points. A thin-plate bending spline smoothly interpolates the servo heights between them. The grass texture bends with the mesh, while a fine grid follows the surface to make height changes easier to read. The preview stays visible until the next click; readings remain a visual concept.</figcaption>
       </figure>
       <section class="case-section">
         <div class="case-label"><span class="eyebrow">01 / The challenge</span></div>
@@ -140,5 +141,22 @@
     </article>
   </main>
   <footer class="site-footer"><div class="footer-top"><p class="eyebrow">Have a project in mind?</p><a class="footer-contact" href="contact.html">There is a design for every idea and a solution for every problem<span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© 2026 Dirk Lagemaat</span><span>Industrial design · Rotterdam, NL</span><a href="portfolio-dirk-lagemaat.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></div></footer>
+  <script>
+    (() => {
+      const control = document.getElementById('preview-green-control');
+      const surface = document.getElementById('golf-simulator-surface');
+      const updateReady = () => {
+        const svgButton = surface.contentDocument && surface.contentDocument.getElementById('preview-green');
+        control.disabled = !svgButton;
+      };
+      control.addEventListener('click', () => {
+        const svgDocument = surface.contentDocument;
+        const svgButton = svgDocument && svgDocument.getElementById('preview-green');
+        if (svgButton) svgButton.dispatchEvent(new svgDocument.defaultView.MouseEvent('click', { bubbles: true }));
+      });
+      surface.addEventListener('load', updateReady);
+      updateReady();
+    })();
+  </script>
 </body>
 </html>
