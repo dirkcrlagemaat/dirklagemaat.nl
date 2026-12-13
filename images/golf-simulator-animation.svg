@@ -127,7 +127,7 @@
           const textureWidth = sourceImage.naturalWidth * fit;
           const textureHeight = sourceImage.naturalHeight * fit;
           sourceContext.drawImage(sourceImage, (sourceCanvas.width - textureWidth) / 2, (sourceCanvas.height - textureHeight) / 2, textureWidth, textureHeight);
-          // Rebuild the preview texture with a ball 20% smaller than the previous preview.
+          // Rebuild the preview texture with the ball 20% smaller than the previous preview.
           const originalTexture = document.createElementNS(htmlNs, 'canvas');
           originalTexture.width = sourceCanvas.width;
           originalTexture.height = sourceCanvas.height;
@@ -143,7 +143,7 @@
           patchContext.fillStyle = feather;
           patchContext.fillRect(0, 0, 48, 48);
           sourceContext.drawImage(ballPatch, 844, 150);
-          sourceContext.drawImage(originalTexture, 850, 156, 36, 36, 855.76, 161.76, 24.48, 24.48);
+          sourceContext.drawImage(originalTexture, 850, 156, 36, 36, 858.208, 164.208, 19.584, 19.584);
           resolve();
         };
         sourceImage.onerror = reject;
