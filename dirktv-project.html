@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DirkTV turns a Raspberry Pi 5 into a flexible living-room media device with a phone-based remote and a guided installation package.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>DirkTV — Dirk Lagemaat</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Dirk Lagemaat home">dirk<span class="logo-dot">.</span><span class="logo-name">Lagemaat<br>Industrial Design Engineer</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#projects" aria-current="page">Projects</a><a href="cv.html">About &amp; CV</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <article>
+      <section class="case-intro">
+        <a class="back-link" href="index.html#projects">← All projects</a>
+        <p class="eyebrow">10 / Personal hardware &amp; software</p>
+        <h1>DirkTV</h1>
+        <p class="case-lead">A portable Raspberry Pi 5 computer. Use its desktop environment with a display, or connect it to a TV for a personal media setup.</p>
+        <dl class="project-meta">
+          <div><dt>Project</dt><dd>Independent hardware &amp; software project</dd></div>
+          <div><dt>Focus</dt><dd>Media interface · Installation · Connected hardware</dd></div>
+        </dl>
+      </section>
+      <figure class="case-hero">
+        <img src="images/dirktv-product-overview.png" alt="DirkTV overview showing a Raspberry Pi 5, case, cooling, power supply, micro-HDMI cable, television interface and iPhone remote" width="1344" height="756" fetchpriority="high" decoding="async">
+        <figcaption>One portable computer, ready to connect to a monitor or television and control from your iPhone.</figcaption>
+      </figure>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">01 / The challenge</span></div>
+        <div class="case-copy">
+          <h2>Make a personal media setup easier to own</h2>
+          <p>Television and streaming can involve several devices, interfaces and recurring packages. I wanted to explore a more flexible starting point: a small computer that people can own and configure around the services and media they choose.</p>
+          <p>The challenge was to make the Raspberry Pi easy to take along and connect wherever a screen is available. DirkTV keeps the flexibility of a full computer while making television use, network setup and everyday control approachable.</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">02 / What the system includes</span></div>
+        <div class="case-copy">
+          <h2>A portable computer that adapts to the screen in front of you</h2>
+          <p>DirkTV starts with a Raspberry Pi 5 running a desktop operating system. It remains a general-purpose computer you can carry with you and connect to a monitor or television; media streaming is one use for it, not the whole device.</p>
+          <p>Version 0.3 adds a phone remote, wireless setup and supporting services to Debian 13 (Trixie) / Raspberry Pi OS 64-bit on ARM64. The Pi 5 is recommended; the package has not yet been fully validated on the entry-level 2 GB model.</p>
+          <div class="dirktv-feature-grid" aria-label="DirkTV system features">
+            <article class="dirktv-feature"><span class="dirktv-feature-num">01</span><h3>iPhone remote</h3><p>A browser-based control panel on port 8765. ydotool translates pointer movement, clicks, scrolling, text entry and window controls into desktop input; Squeekboard adds an on-screen keyboard.</p></article>
+            <article class="dirktv-feature"><span class="dirktv-feature-num">02</span><h3>On-demand apps</h3><p>Choose a configured service to open Firefox in kiosk mode. Firefox does not launch automatically at startup.</p></article>
+            <article class="dirktv-feature"><span class="dirktv-feature-num">03</span><h3>DirkTV hotspot</h3><p>A 2.4 GHz Wi-Fi network at 192.168.4.1 gives a new setup local access to the remote at port 8765 and Wi-Fi portal at port 8766.</p></article>
+            <article class="dirktv-feature"><span class="dirktv-feature-num">04</span><h3>Wi-Fi setup &amp; fallback</h3><p>Enter a network name and password on the local portal. If saved Wi-Fi is unavailable, the Pi can bring its hotspot back.</p></article>
+            <article class="dirktv-feature"><span class="dirktv-feature-num">05</span><h3>AirPlay receiver</h3><p>RPiPlay is built into the image, with the receiver name “RaspberryPi Dirk”. App and DRM compatibility can vary.</p></article>
+            <article class="dirktv-feature"><span class="dirktv-feature-num">06</span><h3>Remote access</h3><p>Tailscale starts with the system. A new Pi still needs to be linked manually to the owner's Tailscale account.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">03 / The iPhone remote</span></div>
+        <div class="case-copy">
+          <h2>Everyday controls, ready from the sofa</h2>
+          <p>Connect the iPhone to the DirkTV hotspot and open the remote in a browser. The touch area moves the pointer and a tap clicks. Separate controls handle scrolling, going back, closing a window and switching windows. The text field sends typing to the Pi.</p>
+          <p>The app shortcuts open the selected service in Firefox kiosk mode; the Wi-Fi button opens the local setup portal. The panel below is an illustrative view based on the supplied v0.3 remote interface.</p>
+          <div class="dirktv-remote-layout">
+            <figure class="dirktv-phone-figure" aria-label="Illustrative iPhone remote interface">
+              <div class="dirktv-phone">
+                <div class="dirktv-phone-top"><span>9:41</span><span class="dirktv-phone-island"></span><span>●●●  Wi-Fi</span></div>
+                <div class="dirktv-phone-screen">
+                  <h3>DirkTV</h3>
+                  <div class="dirktv-touchpad">Touchpad <span>Move · tap to click</span></div>
+                  <div class="dirktv-control-row"><span>Sluiten</span><span>Terug</span></div>
+                  <div class="dirktv-control-row"><span>Omhoog</span><span>Omlaag</span></div>
+                  <div class="dirktv-control-row"><span class="dirktv-input">Typ hier…</span><span>Venster</span></div>
+                  <div class="dirktv-app-list"><span>Max</span><span>Netflix</span><span>YouTube</span><span>Amazon Prime</span><span>Videoland</span><span>NPO Start</span><span>Disney+</span></div>
+                  <div class="dirktv-control-row"><span>Startscherm</span><span>Wifi instellen</span></div>
+                  <p class="dirktv-remote-status"><span></span> Verbonden met DirkTV</p>
+                </div>
+              </div>
+              <figcaption>Illustrative remote layout based on the supplied v0.3 interface.</figcaption>
+            </figure>
+            <div class="dirktv-remote-notes">
+              <h3>From one screen</h3>
+              <p>Touchpad gestures, keyboard input and window controls are grouped with shortcuts for the services configured in the project.</p>
+              <h3>Two ways to connect</h3>
+              <p>Locally, connect the phone to the DirkTV hotspot and open <code>http://192.168.4.1:8765</code>. The Wi-Fi setup page is at <code>http://192.168.4.1:8766</code>. For remote access, both devices need internet and must be signed in to the same Tailscale network.</p>
+              <h3>Designed for a trusted network</h3>
+              <p>The v0.3 remote has no login or HTTPS. The installation guide says to use it only on trusted networks and not expose port 8765 directly to the internet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">04 / From parts to setup</span></div>
+        <div class="case-copy">
+          <h2>From the installation image to the living room</h2>
+          <p>The supplied installer automates the setup on a supported 64-bit system. A new installation still needs a few hands-on steps, including choosing a hotspot password and linking Tailscale if remote access is wanted.</p>
+          <ol class="dirktv-install-steps">
+            <li><span>01</span><div><h3>Prepare the Pi</h3><p>Install Debian 13 / Raspberry Pi OS 64-bit ARM with a desktop environment, Labwc and NetworkManager, then connect the Pi to the internet for setup.</p></div></li>
+            <li><span>02</span><div><h3>Run the installer</h3><p>Unpack v0.3, run <code>chmod +x install.sh</code> and <code>./install.sh</code> as the normal Pi user, then choose a hotspot password.</p></div></li>
+            <li><span>03</span><div><h3>Restart and connect</h3><p>After installation and reboot, connect the iPhone to the DirkTV hotspot and open the remote or Wi-Fi setup page.</p></div></li>
+            <li><span>04</span><div><h3>Link optional remote access</h3><p>Run <code>sudo tailscale up</code> once on the Pi and sign in on both the Pi and iPhone to the same Tailscale network.</p></div></li>
+          </ol>
+          <div class="dirktv-note"><strong>Project status:</strong> v0.3 is a reproducible installation base, not a fully validated product release. The complete package has not yet been tested on a clean Raspberry Pi 5 2 GB. App playback, AirPlay/DRM and Wi-Fi behaviour depend on the device, network and service.</div>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">05 / Choice &amp; compatibility</span></div>
+        <div class="case-copy">
+          <h2>Choose the services and media that suit you</h2>
+          <p>DirkTV is a device and software setup, not a television provider or a source of streaming content. Paid services still require their own subscriptions, and compatibility depends on the software build, region and provider terms.</p>
+          <p>The project explores how accessible hardware and a considered installation experience can make everyday media technology more understandable and adaptable.</p>
+        </div>
+      </section>
+      <section class="case-section dirktv-scenarios">
+        <div class="case-label"><span class="eyebrow">06 / Everyday situations</span></div>
+        <div class="case-copy">
+          <h2>One small setup, useful in different places</h2>
+          <p>These two scenarios show how DirkTV could travel between personal and shared screens: bringing familiar media to a hotel room, or using a meeting-room display for a presentation.</p>
+          <div class="dirktv-scenario-grid">
+            <article class="dirktv-scenario">
+              <div class="dirktv-scenario-heading"><span class="dirktv-scenario-tag">01 /<br>Away from home</span><h3>Your own TV, computer and streaming device anywhere</h3></div>
+              <p>Pack the Raspberry Pi and connect it to a hotel television over HDMI. Use the iPhone remote to open the services and browser experience configured on DirkTV, with your own familiar setup ready on the screen.</p>
+              <p class="dirktv-scenario-note">Hotel televisions may restrict HDMI input, and hotel Wi-Fi may require a captive-portal sign-in. Those network and display conditions are not supported or validated by installer v0.3. Streaming services also require your own account and compatible playback.</p>
+            </article>
+            <article class="dirktv-scenario">
+              <div class="dirktv-scenario-heading"><span class="dirktv-scenario-tag">02 /<br>At work</span><h3>Presentations without a laptop</h3></div>
+              <p>Connect DirkTV to a meeting-room display and use the iPhone remote to navigate a web-based presentation from the Pi. The idea is to leave the heavy laptop in your bag while keeping a familiar screen and controls in hand.</p>
+              <p class="dirktv-scenario-note">This is a use-case concept. The v0.3 package does not include dedicated presentation software or a validated slide workflow, so compatibility with the room display, network and presentation service needs to be confirmed.</p>
+            </article>
+          </div>
+          <figure class="dirktv-scenarios-figure">
+            <img src="images/dirktv-real-life-scenarios.jpg" alt="Two illustrated DirkTV scenarios: using a Raspberry Pi with a hotel television and iPhone remote, and presenting from a meeting-room display using the iPhone remote" width="1344" height="632" loading="lazy" decoding="async">
+            <figcaption>Illustrated use cases: bring a personal media setup to a hotel room, or explore a laptop-free presentation setup at work.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <p class="source-note">Project details are based on the supplied DirkTV installation package v0.3 and its accompanying guide.</p>
+      <a class="next-project" href="vinyl-record-holder.html"><span class="eyebrow">Next project</span><span>Vinyl Record Holder <span aria-hidden="true">↗</span></span></a>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-top"><p class="eyebrow">Have a project in mind?</p><a class="footer-contact" href="contact.html">There is a design for every idea and a solution for every problem<span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© 2026 Dirk Lagemaat</span><span>Industrial design · Rotterdam, NL</span><a href="portfolio-dirk-lagemaat.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></div></footer>
+</body>
+</html>
