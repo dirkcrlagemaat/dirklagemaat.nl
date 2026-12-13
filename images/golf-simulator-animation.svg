@@ -66,6 +66,7 @@
       .part-base:hover,.part-base:focus{transform:translate(4px,4px)}
       .part-console:hover,.part-console:focus{transform:translate(4px,0)}
       .hill-effect{opacity:0;pointer-events:none;transition:opacity .32s ease}
+      .surface-frame{opacity:0;transition:opacity 850ms ease-in-out}
       .hill-shape{transition:transform .4s cubic-bezier(.2,.65,.3,1)}
       .servo-lever{transform-box:fill-box;transform-origin:50% 97%;transition:transform .48s cubic-bezier(.2,.65,.3,1)}
       .interactive-scene.show-hills .hill-effect{opacity:.93}
@@ -85,12 +86,8 @@
     <!-- Clear the reference render's static lift rods so the animated rods stay attached to each servo. -->
 
     <g class="hill-effect" clip-path="url(#green-surface)" mask="url(#green-object-cutouts)">
-      <foreignObject x="0" y="0" width="2534" height="1082">
-        <div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:2534px;height:1082px;overflow:hidden">
-          <canvas id="surface-canvas-a" width="2534" height="1082" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 850ms ease-in-out"/>
-          <canvas id="surface-canvas-b" width="2534" height="1082" style="position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 850ms ease-in-out"/>
-        </div>
-      </foreignObject>
+      <image id="surface-image-a" class="surface-frame" x="0" y="0" width="2534" height="1082" preserveAspectRatio="none" opacity="0"/>
+      <image id="surface-image-b" class="surface-frame" x="0" y="0" width="2534" height="1082" preserveAspectRatio="none" opacity="0"/>
     </g>
     <g class="servo-arm" data-servo="01" data-x="220" data-y="804" data-length="118" data-angle="-32" transform="translate(220 804)"><g class="servo-lever" transform="rotate(-32)"><path d="M0 0L0 -118" fill="none" stroke="#333831" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M0 0L0 -118" fill="none" stroke="url(#metal-arm)" stroke-width="7" stroke-linecap="round"/><path d="M-1 -8L-1 -112" fill="none" stroke="#f0eee3" stroke-width="1.4" opacity=".8"/><rect x="-7" y="-126" width="14" height="9" rx="3" fill="#c6c5bb" stroke="#505651" stroke-width="2"/><circle cx="0" cy="0" r="8" fill="#2a2f2c" stroke="#b8b8ae" stroke-width="3"/><circle cx="0" cy="0" r="3" fill="#ad4a32"/></g></g>
     <g class="servo-arm" data-servo="02" data-x="449" data-y="804" data-length="118" data-angle="41" transform="translate(449 804)"><g class="servo-lever" transform="rotate(41)"><path d="M0 0L0 -118" fill="none" stroke="#333831" stroke-width="12" opacity=".3" stroke-linecap="round"/><path d="M0 0L0 -118" fill="none" stroke="url(#metal-arm)" stroke-width="7" stroke-linecap="round"/><path d="M-1 -8L-1 -112" fill="none" stroke="#f0eee3" stroke-width="1.4" opacity=".8"/><rect x="-7" y="-126" width="14" height="9" rx="3" fill="#c6c5bb" stroke="#505651" stroke-width="2"/><circle cx="0" cy="0" r="8" fill="#2a2f2c" stroke="#b8b8ae" stroke-width="3"/><circle cx="0" cy="0" r="3" fill="#ad4a32"/></g></g>
@@ -134,17 +131,21 @@
       const button = document.getElementById('preview-green');
       const arms = [...scene.querySelectorAll('.servo-arm')];
       const hillLayer = scene.querySelector('.hill-effect');
-      let frontCanvas = scene.querySelector('#surface-canvas-a');
-      let backCanvas = scene.querySelector('#surface-canvas-b');
-      let renderCanvas = backCanvas;
-      let ctx = renderCanvas.getContext('2d', { alpha: true });
-      const blendCanvas = document.createElementNS('http://www.w3.org/1999/xhtml', 'canvas');
+      let frontLayer = scene.querySelector('#surface-image-a');
+      let backLayer = scene.querySelector('#surface-image-b');
+      const htmlNs = 'http://www.w3.org/1999/xhtml';
+      const renderCanvas = document.createElementNS(htmlNs, 'canvas');
+      renderCanvas.width = 2534;
+      renderCanvas.height = 1082;
+      const ctx = renderCanvas.getContext('2d', { alpha: true });
+      const blendCanvas = document.createElementNS(htmlNs, 'canvas');
       blendCanvas.width = 2534;
       blendCanvas.height = 1082;
       const blendCtx = blendCanvas.getContext('2d', { alpha: true });
+      let frontFrame = null, backFrame = null;
       let fadeFrame = 0, fadeTimer = 0, previewRequest = 0;      const surfacePoints = [[360,108],[590,108],[820,108],[1050,108],[430,160],[660,160],[890,160],[1120,160],[500,210],[730,210],[960,210],[1190,210]];
       const columns = 64, rows = 40;
-      const htmlNs = 'http://www.w3.org/1999/xhtml';
+
       const index = (column, row) => row * (columns + 1) + column;
       const planePoint = (u, v) => {
         const left = 103 + (258 - 103) * v;
@@ -233,46 +234,68 @@
         ctx.restore();
       };
 
-      const settleBlend = () => {
+      const loadFrame = source => new Promise((resolve, reject) => {
+        const image = document.createElementNS(htmlNs, 'img');
+        image.onload = () => resolve(image);
+        image.onerror = reject;
+        image.src = source;
+      });
+
+      const setLayerSource = (layer, source) => {
+        layer.setAttribute('href', source);
+      };
+
+      const settleBlend = async request => {
         if (fadeFrame) { cancelAnimationFrame(fadeFrame); fadeFrame = 0; }
         if (fadeTimer) { clearTimeout(fadeTimer); fadeTimer = 0; }
         blendCtx.setTransform(1, 0, 0, 1, 0, 0);
         blendCtx.clearRect(0, 0, blendCanvas.width, blendCanvas.height);
         blendCtx.globalCompositeOperation = 'source-over';
-        blendCtx.globalAlpha = Number(getComputedStyle(frontCanvas).opacity);
-        blendCtx.drawImage(frontCanvas, 0, 0);
-        blendCtx.globalAlpha = Number(getComputedStyle(backCanvas).opacity);
-        blendCtx.drawImage(backCanvas, 0, 0);
+        const frontOpacity = Number(getComputedStyle(frontLayer).opacity);
+        const backOpacity = Number(getComputedStyle(backLayer).opacity);
+        if (frontFrame && frontOpacity > 0) {
+          blendCtx.globalAlpha = frontOpacity;
+          blendCtx.drawImage(frontFrame, 0, 0);
+        }
+        if (backFrame && backOpacity > 0) {
+          blendCtx.globalAlpha = backOpacity;
+          blendCtx.drawImage(backFrame, 0, 0);
+        }
         blendCtx.globalAlpha = 1;
-        const frontCtx = frontCanvas.getContext('2d');
-        frontCtx.clearRect(0, 0, frontCanvas.width, frontCanvas.height);
-        frontCtx.drawImage(blendCanvas, 0, 0);
-        frontCanvas.style.transition = 'none';
-        frontCanvas.style.opacity = '1';
-        backCanvas.style.transition = 'none';
-        backCanvas.style.opacity = '0';
-        void backCanvas.getBoundingClientRect();
+        if (frontFrame || backFrame) {
+          const composite = await loadFrame(blendCanvas.toDataURL('image/png'));
+          if (request !== previewRequest) return false;
+          frontFrame = composite;
+          setLayerSource(frontLayer, composite.src);
+        }
+        backFrame = null;
+        frontLayer.style.transition = 'none';
+        frontLayer.style.opacity = '1';
+        backLayer.style.transition = 'none';
+        backLayer.style.opacity = '0';
+        backLayer.removeAttribute('href');
+        void backLayer.getBBox();
+        return request === previewRequest;
       };
 
       const beginBlend = () => {
-        backCanvas.style.transition = 'none';
-        backCanvas.style.opacity = '0';
-        void backCanvas.getBoundingClientRect();
+        backLayer.style.transition = 'none';
+        backLayer.style.opacity = '0';
+        void backLayer.getBBox();
         fadeFrame = requestAnimationFrame(() => {
-          frontCanvas.style.transition = 'opacity 850ms ease-in-out';
-          backCanvas.style.transition = 'opacity 850ms ease-in-out';
-          frontCanvas.style.opacity = '0';
-          backCanvas.style.opacity = '1';
+          frontLayer.style.transition = 'opacity 850ms ease-in-out';
+          backLayer.style.transition = 'opacity 850ms ease-in-out';
+          frontLayer.style.opacity = '0';
+          backLayer.style.opacity = '1';
           fadeTimer = setTimeout(() => {
-            const previousFront = frontCanvas;
-            frontCanvas = backCanvas;
-            backCanvas = previousFront;
-            const oldCanvasCtx = backCanvas.getContext('2d');
-            oldCanvasCtx.clearRect(0, 0, backCanvas.width, backCanvas.height);
-            backCanvas.style.transition = 'none';
-            backCanvas.style.opacity = '0';
-            renderCanvas = backCanvas;
-            ctx = renderCanvas.getContext('2d', { alpha: true });
+            const previousFront = frontLayer;
+            frontLayer = backLayer;
+            backLayer = previousFront;
+            frontFrame = backFrame;
+            backFrame = null;
+            backLayer.style.transition = 'none';
+            backLayer.style.opacity = '0';
+            backLayer.removeAttribute('href');
             fadeTimer = 0;
             fadeFrame = 0;
           }, 900);
@@ -441,10 +464,14 @@
         moveServos();
         try { await textureReady; } catch { return; }
         if (request !== previewRequest) return;
-        settleBlend();
-        renderCanvas = backCanvas;
-        ctx = renderCanvas.getContext('2d', { alpha: true });
+        try { if (!(await settleBlend(request))) return; } catch { return; }
+        if (request !== previewRequest) return;
         renderGreenSurface();
+        let frame;
+        try { frame = await loadFrame(renderCanvas.toDataURL('image/png')); } catch { return; }
+        if (request !== previewRequest) return;
+        backFrame = frame;
+        setLayerSource(backLayer, frame.src);
         beginBlend();
         if (!scene.classList.contains('show-hills')) {
           void scene.getBBox();
