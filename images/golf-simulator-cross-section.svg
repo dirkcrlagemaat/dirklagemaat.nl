@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Golf Simulator edge and actuator cross-section</title>
+  <desc id="desc">A cross-section shows the smooth putting surface recessed inside a higher rough border. A servo arm passes through a slot in the support plate and lifts the mat. At the side edge, an angled control pod holds the Lotus controller and an LCD with a three-by-four servo map.</desc>
+  <defs>
+    <linearGradient id="grass" x2="0" y2="1"><stop stop-color="#82a96b"/><stop offset="1" stop-color="#597a4b"/></linearGradient>
+    <linearGradient id="rough" x2="0" y2="1"><stop stop-color="#597b49"/><stop offset="1" stop-color="#344f32"/></linearGradient>
+    <pattern id="tuft" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2 9l2-5m3 5 1-4" stroke="#d5e0c8" stroke-width="1" opacity=".55"/></pattern>
+  </defs>
+  <rect width="1200" height="560" fill="#fbfaf7"/>
+  <text x="45" y="46" fill="#ab4a2d" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2">CROSS-SECTION / EDGE DETAIL</text>
+  <path d="M45 62H1155" stroke="#d3d5cc"/>
+  <!-- outer frame and support plate -->
+  <rect x="110" y="405" width="760" height="28" rx="2" fill="#343b38" stroke="#202624" stroke-width="2"/>
+  <rect x="150" y="340" width="680" height="15" fill="#d5d4cb" stroke="#626a64" stroke-width="2"/>
+  <rect x="150" y="355" width="20" height="50" fill="#8a8f88"/><rect x="810" y="355" width="20" height="50" fill="#8a8f88"/>
+  <!-- mat, recessed putting area, raised rough retaining lip -->
+  <path d="M150 249H260V268H720V249H830V286H800V301H260V286H150Z" fill="url(#rough)" stroke="#344b30" stroke-width="2"/>
+  <path d="M150 249H260V268H720V249H830V286H800V301H260V286H150Z" fill="url(#tuft)" opacity=".9"/>
+  <rect x="260" y="268" width="460" height="33" fill="url(#grass)" stroke="#4a6940" stroke-width="1.5"/>
+  <path d="M272 278H708M272 289H708" stroke="#dce7d1" stroke-width="1" opacity=".27"/>
+  <circle cx="390" cy="285" r="9" fill="#273325" stroke="#f2f2eb" stroke-width="2"/>
+  <circle cx="390" cy="285" r="4" fill="#111715"/>
+  <circle cx="580" cy="246" r="13" fill="#fff" stroke="#353b38" stroke-width="2"/><path d="M580 259V279" stroke="#353b38" stroke-width="3"/>
+  <!-- middle-plate opening and one actuator -->
+  <rect x="480" y="338" width="74" height="19" fill="#fbfaf7" stroke="#626a64" stroke-width="1.5"/>
+  <rect x="454" y="367" width="67" height="38" rx="5" fill="#252b27" stroke="#111715" stroke-width="2"/>
+  <circle cx="486" cy="368" r="8" fill="#b34a32" stroke="#e1e0d7" stroke-width="2"/>
+  <path d="M486 369L520 321" stroke="#414a45" stroke-width="7" stroke-linecap="round"/><circle cx="520" cy="321" r="8" fill="#d7d4c9" stroke="#414a45" stroke-width="2"/>
+  <path d="M535 320V295M529 301l6-7 6 7M529 313l6 7 6-7" fill="none" stroke="#ab4a32" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <!-- side-mounted console on the player edge -->
+  <g transform="translate(875 252)">
+    <path d="M0 57L140 57L164 73L24 73Z" fill="#626b66" stroke="#202624" stroke-width="1.5"/><path d="M0 57L24 73V121L0 105Z" fill="#303735" stroke="#202624"/><path d="M24 73H164V121H24Z" fill="#343b38" stroke="#202624"/>
+    <rect x="18" y="7" width="110" height="52" rx="4" fill="#222a27" stroke="#111715" stroke-width="2"/><rect x="24" y="13" width="98" height="40" rx="2" fill="#16272c" stroke="#9ab4a3"/>
+    <text x="73" y="21" fill="#cce9d7" font-family="Arial,sans-serif" font-size="6" text-anchor="middle">SERVO MAP / ANGLE</text>
+    <g fill="#285344" stroke="#79ad8c" stroke-width=".6"><rect x="30" y="25" width="20" height="7"/><rect x="52" y="25" width="20" height="7"/><rect x="74" y="25" width="20" height="7"/><rect x="96" y="25" width="20" height="7"/><rect x="30" y="34" width="20" height="7"/><rect x="52" y="34" width="20" height="7"/><rect x="74" y="34" width="20" height="7"/><rect x="96" y="34" width="20" height="7"/><rect x="30" y="43" width="20" height="7"/><rect x="52" y="43" width="20" height="7"/><rect x="74" y="43" width="20" height="7"/><rect x="96" y="43" width="20" height="7"/></g>
+    <g fill="#e2f1e4" font-family="Arial,sans-serif" font-size="4.7" text-anchor="middle"><text x="40" y="31">01 08°</text><text x="62" y="31">02 14°</text><text x="84" y="31">03 09°</text><text x="106" y="31">04 11°</text><text x="40" y="40">05 17°</text><text x="62" y="40">06 11°</text><text x="84" y="40">07 20°</text><text x="106" y="40">08 13°</text><text x="40" y="49">09 07°</text><text x="62" y="49">10 15°</text><text x="84" y="49">11 19°</text><text x="106" y="49">12 05°</text></g>
+    <ellipse cx="145" cy="57" rx="9" ry="6" fill="#b34a32" stroke="#202624"/><text x="79" y="111" fill="#eef1d9" font-family="Arial,sans-serif" font-size="8" text-anchor="middle">LOTUS + PUSH BUTTON</text>
+  </g>
+  <!-- labels -->
+  <g font-family="Arial,sans-serif" fill="#252b27" font-size="13">
+    <path d="M195 242L133 176H65" fill="none" stroke="#8f968f"/><text x="65" y="164" font-weight="700">Higher artificial rough</text><text x="65" y="181" fill="#656b64" font-size="11">surrounds the putting surface</text>
+    <path d="M500 337L435 215H335" fill="none" stroke="#8f968f"/><text x="335" y="202" font-weight="700">Middle plate with slot</text><text x="335" y="219" fill="#656b64" font-size="11">supports the mat at rest</text>
+    <path d="M486 367L420 470H302" fill="none" stroke="#8f968f"/><text x="302" y="490" font-weight="700">Servo + lift arm</text><text x="302" y="507" fill="#656b64" font-size="11">pad moves along an arc</text>
+    <path d="M951 253L1010 180H1140" fill="none" stroke="#8f968f"/><text x="1005" y="161" font-weight="700">LCD map at mat edge</text><text x="1005" y="178" fill="#656b64" font-size="11">3 × 4 servo positions</text>
+  </g>
+  <text x="45" y="536" fill="#656b64" font-family="Arial,sans-serif" font-size="10" letter-spacing="1">SECTION DETAIL / RELATIVE HEIGHTS SHOWN FOR DESIGN INTENT / NOT TO SCALE</text>
+</svg>

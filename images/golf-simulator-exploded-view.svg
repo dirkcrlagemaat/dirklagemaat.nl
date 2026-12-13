@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Golf Simulator product design, updated exploded view</title>
+  <desc id="desc">An isometric exploded product view of a home putting mat with a raised artificial rough perimeter, twelve servo arms, a perforated support plate and a base with twelve servos. A side-mounted Seeeduino Lotus control pod beside the mat edge includes a small LCD showing a three-by-four servo map with sample angle readings.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fbfaf7"/><stop offset="1" stop-color="#f0efe9"/></linearGradient>
+    <linearGradient id="green" x2=".8" y2="1"><stop stop-color="#81a86a"/><stop offset="1" stop-color="#537747"/></linearGradient>
+    <linearGradient id="rough" x2="0" y2="1"><stop stop-color="#527344"/><stop offset="1" stop-color="#344f32"/></linearGradient>
+    <linearGradient id="plate" x2="0" y2="1"><stop stop-color="#f1f0eb"/><stop offset="1" stop-color="#c9c9c2"/></linearGradient>
+    <linearGradient id="graphite" x2="0" y2="1"><stop stop-color="#4c5351"/><stop offset="1" stop-color="#242a29"/></linearGradient>
+    <linearGradient id="pcb" x2="0" y2="1"><stop stop-color="#62a279"/><stop offset="1" stop-color="#347455"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#d7d8d1" stroke-width=".7" opacity=".55"/></pattern>
+    <pattern id="turf-grain" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M2 12l2-4m3 5 1-3m3 2 2-5M1 3l2 3m6-4 1 4m3 3 1 2" stroke="#d6e0c8" stroke-width=".7" opacity=".32"/></pattern>
+    <filter id="shadow" x="-20%" y="-30%" width="150%" height="170%"><feGaussianBlur stdDeviation="10"/></filter>
+    <g id="servo">
+      <polygon points="0,8 44,8 55,15 11,15" fill="#606764" stroke="#202624" stroke-width="1.5"/><polygon points="0,8 11,15 11,38 0,31" fill="#303735" stroke="#202624" stroke-width="1.5"/><polygon points="11,15 55,15 55,38 11,38" fill="url(#graphite)" stroke="#202624" stroke-width="1.5"/><ellipse cx="33" cy="13" rx="8" ry="4.7" fill="#b5b7af" stroke="#242a29" stroke-width="1.4"/><circle cx="33" cy="13" r="2.3" fill="#b34a32"/><circle cx="5" cy="12" r="1.7" fill="#c9c8bf"/><circle cx="49" cy="18" r="1.7" fill="#c9c8bf"/>
+    </g>
+    <g id="arm">
+      <path d="M0 12L33 2" stroke="#a9aaa3" stroke-width="7" stroke-linecap="round"/><path d="M0 12L33 2" stroke="#606764" stroke-width="3.5" stroke-linecap="round"/><circle cx="0" cy="12" r="6" fill="#b34a32" stroke="#313735" stroke-width="2"/><rect x="27" y="-3" width="18" height="11" rx="4" transform="rotate(-17 27 -3)" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="1600" height="1080" fill="url(#paper)"/><rect width="1600" height="1080" fill="url(#grid)" opacity=".3"/>
+  <text x="70" y="70" fill="#ab4a2d" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">GOLF SIMULATOR / PRODUCT ARCHITECTURE</text>
+  <text x="70" y="112" fill="#252b27" font-family="Arial,sans-serif" font-size="33" font-weight="600" letter-spacing="-1">A changing green, held in play</text>
+  <text x="70" y="145" fill="#656b64" font-family="Arial,sans-serif" font-size="14" letter-spacing="1.2">RAISED ARTIFICIAL ROUGH / 12-POINT SERVO GRID / SIDE-MOUNTED CONTROL</text>
+  <g transform="translate(1322 65)"><rect width="205" height="42" rx="4" fill="#e6e8e1" stroke="#c8cbc2"/><text x="102" y="26" text-anchor="middle" fill="#656b64" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">DESIGN CONCEPT · NOT TO SCALE</text></g>
+  <path d="M70 168H1530" stroke="#c7cac1"/>
+  <ellipse cx="620" cy="850" rx="390" ry="40" fill="#252b27" opacity=".12" filter="url(#shadow)"/>
+
+  <!-- 01: mat with raised rough perimeter and recessed putting surface -->
+  <g>
+    <polygon points="220,286 820,286 988,407 388,407" fill="#263a28" opacity=".76"/>
+    <polygon points="220,248 820,248 988,369 388,369" fill="url(#rough)" stroke="#30482f" stroke-width="2"/>
+    <polygon points="220,248 820,248 988,369 388,369" fill="url(#turf-grain)" opacity=".85"/>
+    <path d="M220 248L270 260L420 356L388 369Z" fill="#45683e" stroke="#354f32"/><path d="M770 260L820 248L988 369L940 357Z" fill="#45683e" stroke="#354f32"/>
+    <path d="M270 260L770 260L748 278L296 278Z" fill="#45683e" stroke="#354f32"/><path d="M420 337L940 337L988 369L388 369Z" fill="#3e6039" stroke="#354f32"/>
+    <path d="M270 260L770 260L940 357L420 357Z" fill="url(#green)" stroke="#c1d0b2" stroke-width="1.5"/>
+    <path d="M270 260L770 260L940 357L420 357Z" fill="url(#turf-grain)" opacity=".4"/>
+    <path d="M306 278L734 278M350 305L780 305M390 330L823 330" fill="none" stroke="#e1e9d8" stroke-width="1" opacity=".2"/>
+    <ellipse cx="748" cy="283" rx="17" ry="9" fill="#273325" stroke="#d2dbc8" stroke-width="3"/><ellipse cx="748" cy="281" rx="9" ry="4.5" fill="#182019"/>
+    <path d="M740 291l4 14h9l4-14" fill="#d6d5ca" stroke="#414a3b" stroke-width="1.5"/>
+    <path d="M288 257L420 351M801 256L944 359" stroke="#b6c8a9" stroke-width="2" opacity=".65"/>
+  </g>
+
+  <!-- 02: perforated supporting plate -->
+  <g>
+    <polygon points="220,472 820,472 988,593 388,593" fill="#9da19c" stroke="#666d69" stroke-width="1.5"/>
+    <polygon points="220,440 820,440 988,561 388,561" fill="url(#plate)" stroke="#737a75" stroke-width="2"/>
+    <path d="M220 440V472L388 593V561Z" fill="#aeb1aa" stroke="#737a75"/><path d="M388 561H988V593H388Z" fill="#b6b8b2" stroke="#737a75"/>
+    <g fill="#414744" stroke="#f7f6f1" stroke-width="2"><ellipse cx="292" cy="469" rx="12" ry="7"/><ellipse cx="422" cy="469" rx="12" ry="7"/><ellipse cx="552" cy="469" rx="12" ry="7"/><ellipse cx="682" cy="469" rx="12" ry="7"/><ellipse cx="342" cy="505" rx="12" ry="7"/><ellipse cx="472" cy="505" rx="12" ry="7"/><ellipse cx="602" cy="505" rx="12" ry="7"/><ellipse cx="732" cy="505" rx="12" ry="7"/><ellipse cx="392" cy="541" rx="12" ry="7"/><ellipse cx="522" cy="541" rx="12" ry="7"/><ellipse cx="652" cy="541" rx="12" ry="7"/><ellipse cx="782" cy="541" rx="12" ry="7"/></g>
+    <g fill="#f7f6f1" stroke="#969b95"><circle cx="244" cy="444" r="4"/><circle cx="804" cy="444" r="4"/><circle cx="965" cy="560" r="4"/><circle cx="400" cy="560" r="4"/></g>
+  </g>
+
+  <!-- 03: twelve lift arms -->
+  <g><use href="#arm" transform="translate(291 621) rotate(-7)"/><use href="#arm" transform="translate(421 621) rotate(-7)"/><use href="#arm" transform="translate(551 621) rotate(-7)"/><use href="#arm" transform="translate(681 621) rotate(-7)"/><use href="#arm" transform="translate(341 645) rotate(-7)"/><use href="#arm" transform="translate(471 645) rotate(-7)"/><use href="#arm" transform="translate(601 645) rotate(-7)"/><use href="#arm" transform="translate(731 645) rotate(-7)"/><use href="#arm" transform="translate(391 669) rotate(-7)"/><use href="#arm" transform="translate(521 669) rotate(-7)"/><use href="#arm" transform="translate(651 669) rotate(-7)"/><use href="#arm" transform="translate(781 669) rotate(-7)"/></g>
+
+  <!-- 04: base plate and twelve servos -->
+  <g>
+    <polygon points="220,775 820,775 988,896 388,896" fill="#111715" stroke="#222927" stroke-width="2"/><polygon points="220,740 820,740 988,861 388,861" fill="#343b38" stroke="#1c2320" stroke-width="2"/>
+    <path d="M220 740V775L388 896V861Z" fill="#202725" stroke="#1c2320"/><path d="M388 861H988V896H388Z" fill="#151b19" stroke="#1c2320"/>
+    <g fill="#c7c9c2" stroke="#171d1b" stroke-width="1.5"><circle cx="248" cy="747" r="6"/><circle cx="810" cy="747" r="6"/><circle cx="963" cy="855" r="6"/><circle cx="400" cy="855" r="6"/></g>
+    <use href="#servo" transform="translate(278 750)"/><use href="#servo" transform="translate(374 750)"/><use href="#servo" transform="translate(470 750)"/><use href="#servo" transform="translate(566 750)"/><use href="#servo" transform="translate(328 778)"/><use href="#servo" transform="translate(424 778)"/><use href="#servo" transform="translate(520 778)"/><use href="#servo" transform="translate(616 778)"/><use href="#servo" transform="translate(378 806)"/><use href="#servo" transform="translate(474 806)"/><use href="#servo" transform="translate(570 806)"/><use href="#servo" transform="translate(666 806)"/>
+    <path d="M750 780C820 742 830 700 858 626" fill="none" stroke="#d7ae53" stroke-width="3"/><path d="M760 792C835 758 848 714 873 638" fill="none" stroke="#343b38" stroke-width="3"/>
+  </g>
+
+  <!-- 05: side control pod, adjacent to the rough edge and facing the player -->
+  <g transform="translate(840 365)">
+    <polygon points="0,30 150,30 184,52 34,52" fill="#59635e" stroke="#202624" stroke-width="2"/><polygon points="0,30 34,52 34,107 0,85" fill="#303735" stroke="#202624" stroke-width="2"/><polygon points="34,52 184,52 184,107 34,107" fill="url(#graphite)" stroke="#202624" stroke-width="2"/>
+    <polygon points="10,20 112,20 139,37 37,37" fill="#69a17e" stroke="#193b2b" stroke-width="1.5"/><polygon points="10,20 37,37 37,47 10,30" fill="#347455"/><polygon points="37,37 139,37 139,47 37,47" fill="#2a6145"/>
+    <g fill="#d9dfc1"><circle cx="27" cy="27" r="2"/><circle cx="37" cy="30" r="2"/><circle cx="47" cy="33" r="2"/><circle cx="57" cy="36" r="2"/><circle cx="67" cy="39" r="2"/><circle cx="77" cy="42" r="2"/></g>
+    <polygon points="56,3 151,3 174,18 79,18" fill="#222a27" stroke="#121715" stroke-width="2"/>
+    <polygon points="63,6 142,6 159,17 80,17" fill="#16272c" stroke="#9ab4a3" stroke-width="1"/>
+    <g font-family="Arial,sans-serif" font-size="6" fill="#cce9d7" text-anchor="middle">
+      <text x="83" y="10">01 08°</text><text x="112" y="10">02 14°</text><text x="141" y="10">03 09°</text>
+      <text x="88" y="14">05 17°</text><text x="117" y="14">06 11°</text><text x="146" y="14">07 20°</text>
+    </g>
+    <text x="109" y="29" fill="#eef1d9" font-family="Arial,sans-serif" font-size="7" font-weight="700" text-anchor="middle" letter-spacing="1">LOTUS · 3 × 4 MAP</text>
+    <ellipse cx="161" cy="36" rx="12" ry="6" fill="#b34a32" stroke="#171d1b" stroke-width="1.5"/>
+    <text x="150" y="97" fill="#daddd5" font-family="Arial,sans-serif" font-size="8" text-anchor="middle">EDGE CONTROL POD</text>
+  </g>
+
+  <!-- External 5 V servo supply -->
+  <g transform="translate(72 905)">
+    <polygon points="8,28 138,28 158,41 28,41" fill="#616865" stroke="#202624" stroke-width="1.5"/><polygon points="8,28 28,41 28,83 8,70" fill="#303735" stroke="#202624" stroke-width="1.5"/><polygon points="28,41 158,41 158,83 28,83" fill="url(#graphite)" stroke="#202624" stroke-width="1.5"/><path d="M20 24V10M34 24V10" stroke="#777d79" stroke-width="5" stroke-linecap="round"/><path d="M158 65C188 62 191 80 216 82" fill="none" stroke="#252b27" stroke-width="5"/>
+  </g>
+
+  <!-- Numbered engineering callouts -->
+  <g fill="none" stroke="#8f968f" stroke-width="1.5"><path d="M990 310H1080L1100 253"/><path d="M1020 396H1080L1100 380"/><path d="M988 505H1080L1100 499"/><path d="M890 647H1080L1100 626"/><path d="M990 805H1080L1100 766"/></g>
+  <g font-family="Arial,sans-serif">
+    <g transform="translate(1120 224)"><circle cx="18" cy="18" r="18" fill="#ab4a2d"/><text x="18" y="23" fill="#fff" text-anchor="middle" font-size="13" font-weight="700">01</text><text x="50" y="15" fill="#252b27" font-size="17" font-weight="700">Putting mat + raised rough</text><text x="50" y="38" fill="#656b64" font-size="12">Higher artificial-grass edge helps contain balls</text></g>
+    <g transform="translate(1120 351)"><circle cx="18" cy="18" r="18" fill="#ab4a2d"/><text x="18" y="23" fill="#fff" text-anchor="middle" font-size="13" font-weight="700">05</text><text x="50" y="15" fill="#252b27" font-size="17" font-weight="700">Side-mounted control pod</text><text x="50" y="38" fill="#656b64" font-size="12">Lotus + LCD map beside the mat edge</text><text x="50" y="57" fill="#656b64" font-size="12">3 × 4 positions with sample angles</text></g>
+    <g transform="translate(1120 470)"><circle cx="18" cy="18" r="18" fill="#ab4a2d"/><text x="18" y="23" fill="#fff" text-anchor="middle" font-size="13" font-weight="700">02</text><text x="50" y="15" fill="#252b27" font-size="17" font-weight="700">Perforated middle plate</text><text x="50" y="38" fill="#656b64" font-size="12">Supports the mat; twelve arm openings</text></g>
+    <g transform="translate(1120 596)"><circle cx="18" cy="18" r="18" fill="#ab4a2d"/><text x="18" y="23" fill="#fff" text-anchor="middle" font-size="13" font-weight="700">03</text><text x="50" y="15" fill="#252b27" font-size="17" font-weight="700">Lift arms + pads (×12)</text><text x="50" y="38" fill="#656b64" font-size="12">One actuator at each grid position</text></g>
+    <g transform="translate(1120 736)"><circle cx="18" cy="18" r="18" fill="#ab4a2d"/><text x="18" y="23" fill="#fff" text-anchor="middle" font-size="13" font-weight="700">04</text><text x="50" y="15" fill="#252b27" font-size="17" font-weight="700">Base plate + 12 servos</text><text x="50" y="38" fill="#656b64" font-size="12">3 × 4 motor array, wired to the pod</text></g>
+    <text x="72" y="1024" fill="#252b27" font-size="13" font-weight="700">5 V servo supply</text><text x="72" y="1043" fill="#656b64" font-size="11">Separate motor power · shared controller ground</text>
+    <text x="1530" y="1030" text-anchor="end" fill="#656b64" font-size="11" letter-spacing="1">DESIGN CONCEPT / NOT TO SCALE / DIMENSIONS AND SERVO MODELS NOT SPECIFIED</text>
+  </g>
+</svg>

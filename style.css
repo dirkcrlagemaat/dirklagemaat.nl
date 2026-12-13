@@ -14,6 +14,7 @@
 .project-image.innovation-process{aspect-ratio:1.59;padding:0}
 .project-image.cookware-lca{aspect-ratio:1.41;padding:0}
 .project-image.vinyl-record-holder{aspect-ratio:1.19;padding:0}
+.project-image.golf-simulator{background:#e8ebe4;padding:2%}
 .project-card:not(:first-child):not(:last-child){display:flex;flex-direction:column}
 .project-card:not(:first-child):not(:last-child) .project-image{aspect-ratio:1.42;padding:3%}
 .project-card:not(:first-child):not(:last-child) .project-info{flex:1;grid-template-rows:auto 1fr}
@@ -187,3 +188,41 @@
 .dirktv-scenarios-figure img{width:100%;height:auto;max-height:620px;object-fit:contain}
 .dirktv-scenarios-figure figcaption{padding-top:13px;color:var(--muted);font-size:11px;line-height:1.6}
 @media(max-width:560px){.dirktv-scenario-grid{grid-template-columns:1fr;gap:12px}.dirktv-scenario{padding:19px 18px}.dirktv-scenario-heading{grid-template-columns:84px minmax(0,1fr);gap:10px;margin-bottom:12px}.dirktv-scenario-tag{font-size:9px}.dirktv-scenario h3{font-size:19px}.dirktv-scenarios-figure{padding:14px 3% 12px}}
+.golf-system-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:29px 0 22px;background:var(--rule);border:1px solid var(--rule)}
+.golf-system-card{min-width:0;padding:21px 22px;background:var(--paper)}
+.golf-system-card>span{display:block;color:var(--accent);font-size:10px;letter-spacing:.1em;margin-bottom:15px}
+.golf-system-card h3{font-size:19px;margin:0 0 7px}
+.golf-system-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.golf-power-note,.golf-project-status{margin:22px 0 0;padding:16px 18px;background:var(--panel);border-left:2px solid var(--accent);font-size:13px;line-height:1.75;color:var(--muted)}
+.golf-power-note strong,.golf-project-status strong{color:var(--ink)}
+.golf-control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0}
+.golf-control-grid article{min-width:0;padding:20px;background:var(--panel)}
+.golf-control-label{display:block;color:var(--accent);font-size:10px;letter-spacing:.12em;margin-bottom:16px}
+.golf-control-grid h3{font-size:18px;margin:0 0 7px}
+.golf-control-grid p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.golf-project-status p{margin:5px 0 0}
+.golf-simulator-hero{background:transparent;padding-top:25px}
+.golf-interactive-view{display:block;width:100%;height:auto;aspect-ratio:1600/1080;background:#f5f4ef;border:0}
+.golf-source-diagram{max-width:1040px;margin:27px auto 30px;padding:24px 5% 18px;background:var(--panel)}
+.golf-source-diagram img{width:100%;max-height:540px;object-fit:contain;margin:0 auto}
+.golf-cross-section{max-width:760px;background:#fff}
+.golf-system-diagram{background:#fff}
+.golf-source-diagram figcaption{margin-top:16px}
+.golf-pin-table{margin:22px 0}
+.golf-pin-table table{min-width:500px}
+.golf-sequence{list-style:none;padding:0;margin:27px 0 18px;border-top:1px solid var(--rule)}
+.golf-sequence li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:15px;padding:19px 0;border-bottom:1px solid var(--rule)}
+.golf-sequence li>span{padding-top:4px;color:var(--accent);font-size:11px;letter-spacing:.08em}
+.golf-sequence h3{margin:0 0 5px;font-size:18px}
+.golf-sequence p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.golf-next-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:23px 0;background:var(--rule);border:1px solid var(--rule)}
+.golf-next-steps article{min-width:0;padding:19px 20px;background:var(--paper)}
+.golf-next-steps h3{font-size:17px;margin:0 0 6px}
+.golf-next-steps p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.golf-scenarios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+.golf-scenarios article{padding:21px;background:var(--panel);border-top:2px solid var(--accent)}
+.golf-scenarios article>span{display:block;color:var(--accent);font-size:10px;letter-spacing:.1em;margin-bottom:15px}
+.golf-scenarios h3{font-size:19px;margin:0 0 8px}
+.golf-scenarios p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:560px){.golf-system-grid,.golf-control-grid{grid-template-columns:1fr}.golf-system-card,.golf-control-grid article{padding:18px}}
+@media(max-width:560px){.golf-source-diagram{padding:17px 4% 14px}.golf-sequence li{grid-template-columns:30px minmax(0,1fr);gap:12px;padding:16px 0}.golf-next-steps,.golf-scenarios{grid-template-columns:1fr}.golf-next-steps article,.golf-scenarios article{padding:18px}}

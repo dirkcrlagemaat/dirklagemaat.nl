@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A variable-slope home putting mat concept using a 3 × 4 grid of servo arms to create changing greens for practice.">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Golf Simulator — Dirk Lagemaat</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="index.html" aria-label="Dirk Lagemaat home">dirk<span class="logo-dot">.</span><span class="logo-name">Lagemaat<br>Industrial Design Engineer</span></a>
+    <nav aria-label="Main navigation"><a href="index.html#projects" aria-current="page">Projects</a><a href="cv.html">About &amp; CV</a><a href="contact.html">Contact</a></nav>
+  </header>
+  <main id="main">
+    <article>
+      <section class="case-intro">
+        <a class="back-link" href="index.html#projects">← All projects</a>
+        <p class="eyebrow">12 / Sports equipment &amp; interactive hardware</p>
+        <h1>Golf Simulator</h1>
+        <p class="case-lead">A portable home putting mat that changes its surface at the press of a button, with a raised rough edge to keep the ball in play and a side-mounted control screen for the servo map.</p>
+        <dl class="project-meta">
+          <div><dt>Project</dt><dd>Independent product and electronics concept</dd></div>
+          <div><dt>Focus</dt><dd>Adjustable surface · 12-servo control · Seeeduino Lotus</dd></div>
+        </dl>
+      </section>
+      <figure class="case-hero golf-simulator-hero">
+        <object class="golf-interactive-view" data="images/golf-simulator-animation.svg" type="image/svg+xml" width="1600" height="1080" tabindex="0" aria-label="Interactive angled view of the two-by-four-metre Golf Simulator mat, with the hole centered on the rear short edge, a side-mounted Seeeduino Lotus LCD, and short connected servo arms. Press the preview button to animate the green.">
+          <p>Interactive product view: rectangular putting mat with raised rough, a rear-centred hole, edge-mounted Lotus and LCD, short servo arms and lower base plate.</p>
+        </object>
+        <figcaption>The mat follows a 2 × 4 m proportion, with the hole centred at the rear. Hover or use Tab to inspect a component. Press the red preview button to update the illustrative LCD angles and rotate the twelve arms. The contour count and positions reflect the motor-height pattern, and stay visible until the next preview. The animated readings are a visual concept.</figcaption>
+      </figure>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">01 / The challenge</span></div>
+        <div class="case-copy">
+          <h2>Practise reading greens without leaving home</h2>
+          <p>A flat putting mat can help practise stroke and distance control, but real greens are rarely flat. Slopes and breaks shape the ball's path, and a fixed mat offers only one surface to learn.</p>
+          <p>The idea is to give a compact home mat a changeable surface. One button press sets a new green, so the player can focus on reading the slope and making the putt instead of opening setup menus or adjusting wedges and shims by hand. Practising on a variety of greens would otherwise normally mean going to a course.</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">02 / The mechanism</span></div>
+        <div class="case-copy">
+          <h2>A grid of actuators gives the green its shape</h2>
+          <p>The putting surface sits above a middle support plate. At rest, that plate carries the mat. Twelve servo motors sit below it in a three-by-four grid; each motor moves a small arm and pad up through an opening in the plate to lift one area of the mat.</p>
+          <p>By combining the height of neighbouring points, the system can create slopes, breaks, a bowl or a dome. The arm pads may need to slide or pivot under the mat because each servo arm travels along an arc.</p>
+          <p>A slightly higher band of artificial rough is designed to surround the putting surface. The raised edge should help keep missed putts from rolling off the mat; the right height, material and ball-retention performance still need testing.</p>
+          <figure class="case-figure golf-source-diagram">
+            <img src="images/golf-simulator-schematic-exploded.svg" alt="Updated exploded schematic of the putting surface with a higher rough perimeter, perforated middle plate, twelve servo arms and motors, and an edge-mounted Lotus controller and LCD pod" width="1100" height="780" loading="lazy" decoding="async">
+            <figcaption>Updated product architecture: the raised rough contains the play area, while the Lotus, button and sample servo map sit in a pod beside the mat. Concept drawing, not to scale.</figcaption>
+          </figure>
+          <figure class="case-figure golf-source-diagram golf-cross-section">
+            <img src="images/golf-simulator-cross-section.svg" alt="Updated cross-section showing the raised rough perimeter, putting surface, support plate, servo arm, and a side console with a three-by-four servo map" width="1200" height="560" loading="lazy" decoding="async">
+            <figcaption>The mat rests on the support plate at its lowest position. Servo arms lift it through openings; the raised rough and adjacent screen pod are shown as design proposals.</figcaption>
+          </figure>
+          <div class="golf-system-grid" aria-label="Main Golf Simulator components">
+            <article class="golf-system-card"><span>01</span><h3>Putting mat with raised rough</h3><p>A flexible green surface surrounded by a higher artificial-grass border intended to keep balls in play.</p></article>
+            <article class="golf-system-card"><span>02</span><h3>Perforated middle plate</h3><p>Supports the mat at rest and provides twelve openings for the lift arms to pass through.</p></article>
+            <article class="golf-system-card"><span>03</span><h3>Twelve servo arms and pads</h3><p>A 3 × 4 actuation grid changes the height across the mat, one support point at a time.</p></article>
+            <article class="golf-system-card"><span>04</span><h3>Base and servo grid</h3><p>The base plate supports twelve servo motors arranged in three rows of four.</p></article>
+            <article class="golf-system-card"><span>05</span><h3>Edge-mounted control pod</h3><p>The Lotus board, push button and small LCD sit beside the mat's edge. The display concept maps each servo position to its current angle or calibrated relative height.</p></article>
+          </div>
+          <p class="golf-power-note"><strong>Separate power:</strong> the servos use their own 5 V supply. The controller sends the control signals and shares a common ground with the servo supply.</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">03 / The control system</span></div>
+        <div class="case-copy">
+          <h2>One edge-mounted controller, twelve signal lines</h2>
+          <p>The Seeeduino Lotus is based on the ATmega328P and has 14 digital pins. It sits in a small control pod at the side of the mat, next to the player-facing rough edge, so the button and display are easy to see and reach. The display concept presents a 3 × 4 plan view with servo numbers and their current angle or calibrated relative height.</p>
+          <p>The proposed twelve-servo arrangement uses the standard Arduino Servo library and the board's available pins directly. The servos draw power from a separate 5 V supply sized for their stall current, with a large capacitor and a shared ground. USB is used for programming and controller logic.</p>
+          <figure class="case-figure golf-source-diagram golf-system-diagram">
+            <img src="images/golf-simulator-system-diagram.svg" alt="Updated system diagram locating the Seeeduino Lotus, button and LCD servo map in a pod beside the raised rough edge, with twelve servo signals and separate motor power" width="1200" height="720" loading="lazy" decoding="async">
+            <figcaption>Updated system layout: the side pod keeps the button and conceptual 3 × 4 servo readout visible. The servos use a separate 5 V supply and share ground with the Lotus.</figcaption>
+          </figure>
+          <div class="table-wrap golf-pin-table">
+            <table>
+              <thead><tr><th>Grid row</th><th>Servo order, left to right</th><th>Controller pins</th></tr></thead>
+              <tbody>
+                <tr><td>Front, player side</td><td>1, 2, 3, 4</td><td>D2, D3, D4, D6</td></tr>
+                <tr><td>Middle</td><td>5, 6, 7, 8</td><td>D7, D8, D9, D10</td></tr>
+                <tr><td>Back, hole side</td><td>9, 10, 11, 12</td><td>D11, D12, A0, A1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Pin D5 reads the push button. D0, D1 and D13 remain available for USB serial and the onboard LED. Twelve servos are the limit for the standard Servo library on this board; adding more would require an external I²C servo driver.</p>
+          <div class="golf-control-grid">
+            <article><span class="golf-control-label">SHORT PRESS</span><h3>Show the next green</h3><p>A short press moves the mat from rest to the next surface in the sequence.</p></article>
+            <article><span class="golf-control-label">LONG PRESS</span><h3>Return to rest</h3><p>Hold the button for about 0.8 seconds to lower the mat onto the middle plate.</p></article>
+          </div>
+          <p>The sequence alternates a random green with seven fixed profiles: flat, uphill, downhill, a break to the left, a break to the right, a bowl and a dome. Each random green combines slope in two directions with a soft bump or dip. A final check limits height differences between neighbouring servos to avoid a stepped surface.</p>
+          <p>The servos move one degree every 15 milliseconds instead of jumping to their target. This is intended to limit current peaks and noise, and to avoid jolting a ball on the mat. Reversed servo mounting is accounted for in the firmware with <code>180 − angle</code>. Each servo has its own calibrated low and high angle; the low angle also defines its rest position.</p>
+          <p>The edge LCD and servo-map layout are a design update. The supplied firmware does not yet drive the display; showing live angles or derived heights remains future work.</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">04 / From button to green</span></div>
+        <div class="case-copy">
+          <h2>Press, read, putt, reset</h2>
+          <ol class="golf-sequence">
+            <li><span>01</span><div><h3>Start low</h3><p>At power-up, the servos settle one at a time at their lowest angles. The mat rests on the middle plate.</p></div></li>
+            <li><span>02</span><div><h3>Press the button</h3><p>The arms rise through the openings and lift the mat to the next green.</p></div></li>
+            <li><span>03</span><div><h3>Read the slope and putt</h3><p>The changing surface gives the player a new break or contour to read.</p></div></li>
+            <li><span>04</span><div><h3>Press again or hold to reset</h3><p>A short press selects another green. A long press returns the mat to its rest position.</p></div></li>
+          </ol>
+          <p>Both button presses are debounced on press and release. A long press is about 0.8 seconds.</p>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">05 / Prototype and next steps</span></div>
+        <div class="case-copy">
+          <h2>From the first prototype to a realistic green</h2>
+          <p>The first prototype ran four servos on a Seeeduino Lotus. The revised concept expands the surface to twelve lifting points. Its firmware and mechanics have not yet been validated together in a complete build.</p>
+          <p>The next work is to test how the mat behaves under a player's stance, confirm the support plate stiffness, select and calibrate the servo models, and check how the raised rough keeps balls on the mat. The side console also needs ergonomic testing so the display remains visible and the button easy to reach.</p>
+          <p>The number of greens is finite, set by the servo resolution and calibrated ranges; “endless greens” is an ambition rather than a literal capability. The open points below are directions to explore, not completed features. Dimensions, materials and test results are not available in the supplied project files.</p>
+          <div class="golf-next-steps">
+            <article><h3>Mechanics under load</h3><p>Test the servos' holding behaviour and the middle plate stiffness under a player's stance. Develop a pad that can slide or pivot with the arm.</p></article>
+            <article><h3>Calibrate each servo</h3><p>Measure and enter the lowest and highest safe angles for all twelve servo positions.</p></article>
+            <article><h3>Increase surface resolution</h3><p>An external I²C servo driver could support more than twelve actuators and a finer surface.</p></article>
+            <article><h3>Complete the display firmware</h3><p>Implement the small display view for the servo numbers and current angles.</p></article>
+          </div>
+          <div class="golf-project-status"><strong>Project status</strong><p>The four-servo prototype ran. The twelve-servo revision, raised rough edge and side-mounted LCD pod have not been validated as a complete build. Servo models, mat material, dimensions, load behaviour, ball retention and live display readings still need testing.</p></div>
+        </div>
+      </section>
+      <section class="case-section">
+        <div class="case-label"><span class="eyebrow">06 / Everyday practice</span></div>
+        <div class="case-copy">
+          <h2>A small mat for short practice sessions</h2>
+          <p>These are use-case concepts for home practice. They have not yet been tested with golfers.</p>
+          <div class="golf-scenarios">
+            <article><span>01 /</span><h3>A few minutes between other things</h3><p>Unroll the mat in a living room or hallway, press the button and practise a handful of putts on a green you have not seen before.</p></article>
+            <article><span>02 /</span><h3>Train the read, not only the stroke</h3><p>Because the surface changes with each press, the player cannot rely on memory of one slope and has to read each green again.</p></article>
+          </div>
+        </div>
+      </section>
+      <a class="next-project" href="epilepsy-journal.html"><span class="eyebrow">Next project</span><span>The Epilepsy Journal <span aria-hidden="true">↗</span></span></a>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="footer-top"><p class="eyebrow">Have a project in mind?</p><a class="footer-contact" href="contact.html">There is a design for every idea and a solution for every problem<span aria-hidden="true">↗</span></a></div><div class="footer-bottom"><span>© 2026 Dirk Lagemaat</span><span>Industrial design · Rotterdam, NL</span><a href="portfolio-dirk-lagemaat.pdf" target="_blank" rel="noopener">Portfolio PDF ↗</a></div></footer>
+</body>
+</html>

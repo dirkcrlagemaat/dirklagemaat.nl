@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" role="group" aria-labelledby="title desc">
+  <title id="title">Golf Simulator putting surface, controller and mechanism</title>
+  <desc id="desc">An angled top view of a two-by-four-metre rectangular putting mat with a raised rough edge and the hole centred on its back short side. Press the preview button to update the illustrative LCD angle map, rotate the twelve lift arms, and raise two randomly repositioned green contours.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#fbfaf7"/><stop offset="1" stop-color="#efeee8"/></linearGradient>
+    <linearGradient id="green" x2=".8" y2="1"><stop stop-color="#86ad70"/><stop offset="1" stop-color="#5e8150"/></linearGradient>
+    <linearGradient id="rough" x2="0" y2="1"><stop stop-color="#668653"/><stop offset="1" stop-color="#344f32"/></linearGradient>
+    <linearGradient id="dark" x2="0" y2="1"><stop stop-color="#535b57"/><stop offset="1" stop-color="#252b29"/></linearGradient>
+    <linearGradient id="board" x2="0" y2="1"><stop stop-color="#73a987"/><stop offset="1" stop-color="#387456"/></linearGradient>
+    <linearGradient id="mound" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#bad08f" stop-opacity=".82"/><stop offset=".48" stop-color="#8eae6d" stop-opacity=".72"/><stop offset="1" stop-color="#527547" stop-opacity=".6"/></linearGradient>
+    <pattern id="turf" width="15" height="14" patternUnits="userSpaceOnUse"><path d="M2 13l2-4m3 5 1-4m4 3 2-5M0 4l3 3m7-5 1 4" fill="none" stroke="#d7e2cc" stroke-width="1" opacity=".4"/></pattern>
+    <filter id="lift" x="-25%" y="-30%" width="150%" height="165%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/><feOffset dy="5" result="offset"/><feColorMatrix in="offset" type="matrix" values="0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 .28 0" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .interactive-part{cursor:pointer;opacity:1;transition:transform .32s cubic-bezier(.2,.65,.3,1),opacity .26s ease,filter .26s ease;transform-box:fill-box;transform-origin:center;outline:none}
+      .interactive-part:hover,.interactive-part:focus{filter:url(#lift) saturate(1.18)}
+      .interactive-scene:has(.interactive-part:hover) .interactive-part:not(:hover),.interactive-scene:has(.interactive-part:focus) .interactive-part:not(:focus){opacity:.28}
+      .interactive-scene:has(.interactive-part:hover) .part-mat:not(:hover):not(:focus),.interactive-scene:has(.interactive-part:focus) .part-mat:not(:hover):not(:focus){transform:translate(-12px,-8px)}
+      .interactive-scene:has(.interactive-part:hover) .part-plate:not(:hover):not(:focus),.interactive-scene:has(.interactive-part:focus) .part-plate:not(:hover):not(:focus){transform:translate(12px,-5px)}
+      .interactive-scene:has(.interactive-part:hover) .part-drive:not(:hover):not(:focus),.interactive-scene:has(.interactive-part:focus) .part-drive:not(:hover):not(:focus){transform:translate(-10px,9px)}
+      .interactive-scene:has(.interactive-part:hover) .part-base:not(:hover):not(:focus),.interactive-scene:has(.interactive-part:focus) .part-base:not(:hover):not(:focus){transform:translate(12px,10px)}
+      .interactive-scene:has(.interactive-part:hover) .part-console:not(:hover):not(:focus),.interactive-scene:has(.interactive-part:focus) .part-console:not(:hover):not(:focus){transform:translate(10px,0)}
+      .part-mat:hover,.part-mat:focus{transform:translateY(-8px) scale(1.012)}
+      .part-plate:hover,.part-plate:focus{transform:translateY(-5px) scale(1.015)}
+      .part-drive:hover,.part-drive:focus{transform:translateY(6px) scale(1.02)}
+      .part-base:hover,.part-base:focus{transform:translateY(8px) scale(1.015)}
+      .part-console:hover,.part-console:focus{transform:translateX(7px) scale(1.015)}
+      .preview-button{cursor:pointer;outline:none}
+      .preview-button:focus-visible{filter:url(#lift)}
+      .hill-effect{opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
+      .hill-shape{transition:transform .38s cubic-bezier(.2,.65,.3,1)}
+      .servo-lever{transform-box:fill-box;transform-origin:50% 90%;transition:transform .48s cubic-bezier(.2,.65,.3,1)}
+      .interactive-scene.show-hills .hill-effect{animation:raiseHill 2.45s cubic-bezier(.2,.7,.25,1) forwards}
+      @keyframes raiseHill{0%{opacity:0;transform:scale(.62) translateY(8px)}32%{opacity:.94;transform:scale(1.07) translateY(-4px)}62%{opacity:.88;transform:scale(.98) translateY(0)}100%{opacity:.82;transform:scale(1) translateY(0)}}
+      @media(prefers-reduced-motion:reduce){.interactive-part,.hill-shape,.servo-lever{transition:none}.interactive-scene.show-hills .hill-effect{animation:none;opacity:.88}}
+    </style>
+    <symbol id="servo" viewBox="0 -82 120 102" overflow="visible">
+      <path d="M8 -49L22 -59H103L115 -50V-5L102 4H19L8 -4Z" fill="#252b29" stroke="#111715" stroke-width="3"/>
+      <path d="M8 -49L22 -59V-14L8 -4Z" fill="#3b423e" stroke="#1c211f" stroke-width="2"/>
+      <path d="M22 -59H103V-14H22Z" fill="url(#dark)" stroke="#1d2320" stroke-width="2"/>
+      <path d="M18 -60H-2L-2 -48H16M105 -60H123V-48H111" fill="#444b47" stroke="#1c211f" stroke-width="3"/>
+      <circle cx="5" cy="-54" r="3" fill="#c9c8bf"/><circle cx="116" cy="-54" r="3" fill="#c9c8bf"/>
+      <path d="M25 -18H100" stroke="#68716b" stroke-width="2" opacity=".8"/>
+      <circle cx="35" cy="-70" r="8" fill="#b84b33" stroke="#e1ddd2" stroke-width="3"/>
+      <path d="M35 -70L48 -78" stroke="#d7d4c9" stroke-width="4" stroke-linecap="round"/><circle cx="48" cy="-78" r="3" fill="#d7d4c9"/>
+      <text x="72" y="-31" fill="#d7d5cc" font-family="Arial,sans-serif" font-size="8" font-weight="700" text-anchor="middle">SERVO</text>
+    </symbol>  </defs>
+  <g class="interactive-scene">
+    <rect width="1600" height="1080" fill="url(#paper)"/>
+    <path d="M70 178H1530" stroke="#d5d6cf"/>
+    <text x="72" y="78" fill="#ab4a2d" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">GOLF SIMULATOR / INTERACTIVE OVERVIEW</text>
+    <text x="72" y="132" fill="#252b27" font-family="Arial,sans-serif" font-size="38" font-weight="600">Explore the changing green</text>
+    <text x="74" y="160" fill="#656b64" font-family="Arial,sans-serif" font-size="16" letter-spacing=".7">HOVER OR TAB TO INSPECT / PRESS THE BUTTON TO PREVIEW A NEW CONTOUR</text>
+
+    <!-- Angled top view of the green and its retaining rough border -->
+    <g class="interactive-part part-mat" tabindex="0" role="group" aria-label="Putting mat seen from above at a slight angle, with a raised rough edge">
+      <path d="M310 230L830 230L940 330L420 330Z" fill="url(#rough)" stroke="#263b2b" stroke-width="4"/>
+      <path d="M420 330H940V348H420Z" fill="#304932"/><path d="M310 230L420 330L408 338L298 238Z" fill="#405d39"/>
+      <path d="M338 244L802 244L906 320L442 320Z" fill="url(#green)" stroke="#a9c696" stroke-width="2"/>
+      <path d="M338 244L802 244L906 320L442 320Z" fill="url(#turf)" opacity=".78"/>
+      <path d="M361 254L785 254L874 310L455 310Z" fill="none" stroke="#c5d5b7" stroke-width="2" stroke-dasharray="7 8" opacity=".76"/>
+      <circle cx="402" cy="282" r="11" fill="#e6e3d8" stroke="#555e54" stroke-width="3"/><ellipse cx="402" cy="279" rx="6" ry="3.5" fill="#39463b"/>
+      <path d="M402 281V255M402 256L418 262L402 268Z" fill="#ab4a2d" stroke="#71321f" stroke-width="1.3"/>
+      <circle cx="705" cy="284" r="9" fill="#faf8ed" stroke="#c8c8bd" stroke-width="2"/>
+      <g class="hill-effect">
+        <g id="hill-template" class="hill-shape" transform="translate(485 279)" style="display:none">
+          <path d="M0 17C12 3 27 -3 43 1C59 5 68 13 83 14C73 24 60 29 45 26C29 23 14 32 0 17Z" fill="url(#mound)"/>
+          <path d="M7 17C20 10 32 9 45 12C57 14 64 20 76 20M15 23C27 19 39 19 50 22C59 24 65 25 71 25" fill="none" stroke="#e1edce" stroke-width="2" opacity=".9"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Matching 2:4 perspective layers; separate surfaces and an aligned three-by-four actuator grid -->
+    <g class="interactive-part part-plate" tabindex="0" role="group" aria-label="Support plate aligned with the mat footprint, with twelve lift slots">
+      <path d="M310 410L830 410L940 510L420 510Z" fill="#e2e1da" stroke="#939790" stroke-width="3"/>
+      <path d="M420 510H940V528H420Z" fill="#b9bbb3" stroke="#888b84" stroke-width="2"/><path d="M310 410L420 510L408 518L298 418Z" fill="#c8c9c1" stroke="#888b84" stroke-width="2"/>
+      <g fill="#626a64" stroke="#f5f4ef" stroke-width="2"><ellipse cx="380" cy="435" rx="10" ry="5"/><ellipse cx="492" cy="435" rx="10" ry="5"/><ellipse cx="604" cy="435" rx="10" ry="5"/><ellipse cx="716" cy="435" rx="10" ry="5"/><ellipse cx="430" cy="460" rx="10" ry="5"/><ellipse cx="542" cy="460" rx="10" ry="5"/><ellipse cx="654" cy="460" rx="10" ry="5"/><ellipse cx="766" cy="460" rx="10" ry="5"/><ellipse cx="480" cy="485" rx="10" ry="5"/><ellipse cx="592" cy="485" rx="10" ry="5"/><ellipse cx="704" cy="485" rx="10" ry="5"/><ellipse cx="816" cy="485" rx="10" ry="5"/></g>
+    </g>
+    <g class="interactive-part part-base" tabindex="0" role="group" aria-label="Base plate directly beneath the three-by-four servo grid">
+      <path d="M310 600L830 600L940 700L420 700Z" fill="#303734" stroke="#1f2522" stroke-width="4"/>
+      <path d="M420 700H940V716H420Z" fill="#222825"/><path d="M310 600L420 700L408 708L298 608Z" fill="#363d39"/>
+    </g>
+    <g class="interactive-part part-drive" tabindex="0" role="group" aria-label="Twelve compact servo motors with short attached lift arms arranged in three rows of four">
+      <g class="servo-arm" data-servo="01" data-x="380" data-y="590" data-angle="32" transform="translate(380 590)"><g class="servo-lever" transform="rotate(2)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="02" data-x="492" data-y="590" data-angle="41" transform="translate(492 590)"><g class="servo-lever" transform="rotate(11)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="03" data-x="604" data-y="590" data-angle="35" transform="translate(604 590)"><g class="servo-lever" transform="rotate(5)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="04" data-x="716" data-y="590" data-angle="38" transform="translate(716 590)"><g class="servo-lever" transform="rotate(8)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="05" data-x="430" data-y="610" data-angle="48" transform="translate(430 610)"><g class="servo-lever" transform="rotate(18)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="06" data-x="542" data-y="610" data-angle="52" transform="translate(542 610)"><g class="servo-lever" transform="rotate(22)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="07" data-x="654" data-y="610" data-angle="44" transform="translate(654 610)"><g class="servo-lever" transform="rotate(14)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="08" data-x="766" data-y="610" data-angle="36" transform="translate(766 610)"><g class="servo-lever" transform="rotate(6)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="09" data-x="480" data-y="630" data-angle="31" transform="translate(480 630)"><g class="servo-lever" transform="rotate(1)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="10" data-x="592" data-y="630" data-angle="39" transform="translate(592 630)"><g class="servo-lever" transform="rotate(9)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="11" data-x="704" data-y="630" data-angle="43" transform="translate(704 630)"><g class="servo-lever" transform="rotate(13)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g class="servo-arm" data-servo="12" data-x="816" data-y="630" data-angle="46" transform="translate(816 630)"><g class="servo-lever" transform="rotate(16)"><path d="M0 0L0 -40" stroke="#535b57" stroke-width="6" stroke-linecap="round"/><path d="M0 0L0 -40" stroke="#c5c8bf" stroke-width="1.5" stroke-linecap="round"/><path d="M-6 -40H6L5 -47H-5Z" fill="#d5d4cb" stroke="#454b49" stroke-width="1.5"/><circle cx="0" cy="0" r="4" fill="#b84b33" stroke="#e1ddd2" stroke-width="1.5"/></g></g>
+      <g transform="translate(368.8 586.2) scale(.32)"><use href="#servo" width="120" height="102"/><use href="#servo" x="350" width="120" height="102"/><use href="#servo" x="700" width="120" height="102"/><use href="#servo" x="1050" width="120" height="102"/></g>
+      <g transform="translate(418.8 606.2) scale(.32)"><use href="#servo" width="120" height="102"/><use href="#servo" x="350" width="120" height="102"/><use href="#servo" x="700" width="120" height="102"/><use href="#servo" x="1050" width="120" height="102"/></g>
+      <g transform="translate(468.8 626.2) scale(.32)"><use href="#servo" width="120" height="102"/><use href="#servo" x="350" width="120" height="102"/><use href="#servo" x="700" width="120" height="102"/><use href="#servo" x="1050" width="120" height="102"/></g>
+    </g>
+
+    <!-- Clamp and short support arm connect the control unit to the mat edge -->
+    <g class="interactive-part part-console" tabindex="0" role="group" aria-label="LCD and Seeeduino Lotus control unit clamped to the mat edge">
+      <path d="M930 322L1000 330L1090 370L1180 404" fill="none" stroke="#303735" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M930 322L1000 330L1090 370L1180 404" fill="none" stroke="#929a92" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M914 318L934 310L950 322L930 334Z" fill="#424a45" stroke="#202624" stroke-width="2"/><circle cx="922" cy="318" r="3" fill="#dad9cf"/><circle cx="941" cy="320" r="3" fill="#dad9cf"/>
+      <text x="1180" y="270" fill="#656b64" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1">CLAMPED TO THE MAT EDGE</text>
+      <rect x="1180" y="290" width="350" height="300" rx="18" fill="#303735" stroke="#171c1a" stroke-width="5"/>
+      <rect x="1197" y="307" width="316" height="266" rx="10" fill="#d5d9d2" stroke="#899089" stroke-width="2"/>
+      <rect x="1212" y="322" width="286" height="236" rx="6" fill="#142a20" stroke="#0d1d15" stroke-width="3"/>
+      <text x="1225" y="348" fill="#9fc69d" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">GOLF MAT / ANGLE ° / SAMPLE</text>
+      <g font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+        <g fill="#284c38" stroke="#638268" stroke-width="1"><rect x="1220" y="365" width="64" height="44" rx="3"/><rect x="1289" y="365" width="64" height="44" rx="3"/><rect x="1358" y="365" width="64" height="44" rx="3"/><rect x="1427" y="365" width="64" height="44" rx="3"/><rect x="1220" y="416" width="64" height="44" rx="3"/><rect x="1289" y="416" width="64" height="44" rx="3"/><rect x="1358" y="416" width="64" height="44" rx="3"/><rect x="1427" y="416" width="64" height="44" rx="3"/><rect x="1220" y="467" width="64" height="44" rx="3"/><rect x="1289" y="467" width="64" height="44" rx="3"/><rect x="1358" y="467" width="64" height="44" rx="3"/><rect x="1427" y="467" width="64" height="44" rx="3"/></g>
+        <g fill="#d1ead0"><text id="angle-01" x="1252" y="392">01 32°</text><text id="angle-02" x="1321" y="392">02 41°</text><text id="angle-03" x="1390" y="392">03 35°</text><text id="angle-04" x="1459" y="392">04 38°</text><text id="angle-05" x="1252" y="443">05 48°</text><text id="angle-06" x="1321" y="443">06 52°</text><text id="angle-07" x="1390" y="443">07 44°</text><text id="angle-08" x="1459" y="443">08 36°</text><text id="angle-09" x="1252" y="494">09 31°</text><text id="angle-10" x="1321" y="494">10 39°</text><text id="angle-11" x="1390" y="494">11 43°</text><text id="angle-12" x="1459" y="494">12 46°</text></g>
+      </g>
+      <path d="M1360 590C1380 608 1354 617 1354 634" fill="none" stroke="#303735" stroke-width="6" stroke-linecap="round"/><path d="M1360 590C1380 608 1354 617 1354 634" fill="none" stroke="#b8c2b9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M1200 628L1405 628L1480 651L1275 651Z" fill="url(#board)" stroke="#285b40" stroke-width="3"/>
+      <g fill="#e6dfc3" stroke="#929c93"><rect x="1197" y="620" width="25" height="18" rx="2"/><rect x="1230" y="620" width="25" height="18" rx="2"/><rect x="1263" y="620" width="25" height="18" rx="2"/><rect x="1296" y="620" width="25" height="18" rx="2"/><rect x="1329" y="620" width="25" height="18" rx="2"/><rect x="1362" y="620" width="25" height="18" rx="2"/><rect x="1395" y="620" width="25" height="18" rx="2"/></g>
+      <rect x="1300" y="631" width="46" height="16" rx="2" fill="#202522" stroke="#96a095" stroke-width="2"/><rect x="1450" y="634" width="21" height="17" rx="3" fill="#d8d8cf" stroke="#414844" stroke-width="2"/>
+      <text x="1202" y="676" fill="#303734" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1">SEEEDUINO LOTUS</text>
+      <text x="1202" y="697" fill="#656b64" font-family="Arial,sans-serif" font-size="12">Controller board / ATmega328P</text>
+      <path d="M1250 704C1270 735 1400 735 1430 704" fill="none" stroke="#4e6255" stroke-width="3"/>
+      <text x="1200" y="754" fill="#656b64" font-family="Arial,sans-serif" font-size="11">Animated concept values; hardware display remains illustrative.</text>
+    </g>
+
+    <g fill="#ab4a2d" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.1">
+      <text x="66" y="295">01 / PUTTING MAT</text><text x="66" y="315" fill="#656b64" font-size="12" font-weight="400" letter-spacing="0">2 m × 4 m / raised rough edge</text>
+      <text x="66" y="470">02 / SUPPORT PLATE</text><text x="66" y="490" fill="#656b64" font-size="12" font-weight="400" letter-spacing="0">Mat rests on this layer</text>
+      <text x="66" y="585">03 / SHORT LIFT ARMS</text><text x="66" y="605" fill="#656b64" font-size="12" font-weight="400" letter-spacing="0">Connected directly to each servo</text>
+      <text x="66" y="690">04 / LOWER BASE PLATE</text><text x="66" y="710" fill="#656b64" font-size="12" font-weight="400" letter-spacing="0">Carries the 3 × 4 servo grid</text>
+    </g>
+    <g id="preview-green" class="preview-button" role="button" tabindex="0" aria-label="Press to preview small hills forming on the putting surface">
+      <circle cx="1315" cy="875" r="34" fill="#303735" stroke="#202624" stroke-width="3"/><circle cx="1315" cy="870" r="22" fill="#ab4a2d" stroke="#e1b09c" stroke-width="2"/><path d="M1309 879V862L1323 870Z" fill="#fffaf2"/>
+      <text x="1363" y="866" fill="#303734" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">PREVIEW A GREEN</text><text x="1363" y="888" fill="#656b64" font-family="Arial,sans-serif" font-size="12">Press to raise small hills</text>
+    </g>
+  </g>
+  <script><![CDATA[
+    (() => {
+      const scene = document.querySelector('.interactive-scene');
+      const button = document.getElementById('preview-green');
+      const arms = [...scene.querySelectorAll('.servo-arm')];
+      const hillLayer = scene.querySelector('.hill-effect');
+      const hillTemplate = scene.querySelector('#hill-template');
+      const surfacePoints = [[420,263],[532,263],[644,263],[756,263],[460,283],[572,283],[684,283],[796,283],[500,303],[612,303],[724,303],[836,303]];
+
+      const moveServos = () => {
+        arms.forEach(arm => {
+          let angle;
+          do { angle = Math.floor(Math.random() * 61); } while (angle === Number(arm.dataset.angle));
+          const id = arm.dataset.servo;
+          arm.dataset.angle = String(angle);
+          arm.querySelector('.servo-lever').style.transform = 'rotate(' + (angle - 30) + 'deg)';
+          scene.querySelector('#angle-' + id).textContent = id + ' ' + String(angle).padStart(2, '0') + '°';
+        });
+      };
+
+      const moveHills = () => {
+        hillLayer.querySelectorAll('.hill-shape:not(#hill-template)').forEach(hill => hill.remove());
+        const values = arms.map(arm => Number(arm.dataset.angle));
+        const candidates = [];
+        values.forEach((value, index) => {
+          if (index === 1) return;
+          const row = Math.floor(index / 4);
+          const column = index % 4;
+          const neighbours = [];
+          if (row > 0) neighbours.push(values[index - 4]);
+          if (row < 2) neighbours.push(values[index + 4]);
+          if (column > 0) neighbours.push(values[index - 1]);
+          if (column < 3) neighbours.push(values[index + 1]);
+          const meanNeighbour = neighbours.reduce((sum, neighbour) => sum + neighbour, 0) / neighbours.length;
+          if (value >= 34 && value >= Math.max(...neighbours) && value - meanNeighbour >= 5) candidates.push(index);
+        });
+        if (!candidates.length && Math.max(...values) > 0) {
+          const eligible = values.map((value, index) => ({ value, index })).filter(item => item.index !== 1);
+          candidates.push(eligible.reduce((best, item) => item.value > best.value ? item : best).index);
+        }
+
+        candidates.sort((a, b) => values[b] - values[a]);
+        const peaks = [];
+        candidates.forEach(index => {
+          const point = surfacePoints[index];
+          if (peaks.some(existing => {
+            const other = surfacePoints[existing];
+            return Math.hypot(point[0] - other[0], point[1] - other[1]) < 108;
+          })) return;
+          peaks.push(index);
+        });
+
+        peaks.forEach(index => {
+          const angle = values[index];
+          const point = surfacePoints[index];
+          const hill = hillTemplate.cloneNode(true);
+          hill.removeAttribute('id');
+          hill.removeAttribute('style');
+          hill.setAttribute('data-servo', arms[index].dataset.servo);
+          hill.setAttribute('transform', 'translate(' + (point[0] - 42) + ' ' + (point[1] - 15) + ') scale(1 ' + (0.72 + angle / 120) + ')');
+          hillLayer.appendChild(hill);
+        });
+      };
+
+      const preview = () => {
+        moveServos();
+        moveHills();
+        scene.classList.remove('show-hills');
+        void scene.getBBox();
+        scene.classList.add('show-hills');
+      };
+      button.addEventListener('click', preview);
+      button.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); preview(); }
+      });
+    })();
+  ]]></script>
+</svg>
