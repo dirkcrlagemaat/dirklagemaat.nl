@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2534" height="1082" viewBox="0 0 2534 1082" role="group" aria-labelledby="title desc">
   <title id="title">Golf Simulator realistic interactive product render</title>
-  <desc id="desc">Photorealistic exploded render of a variable golf mat, perforated support plate, twelve servo motors with lift arms, and a Seeeduino Lotus LCD pod. Press Preview a Green to set all twelve servo heights and draw a smoothly shaded 3D green surface.</desc>
+  <desc id="desc">Photorealistic exploded render of a variable golf mat, perforated support plate, twelve servo motors with lift arms, and a Seeeduino Lotus LCD pod. Press Preview a new green to set all twelve servo heights and draw a smoothly shaded 3D green surface.</desc>
   <defs>
     <linearGradient id="screen-glass" x1="0" y1="0" x2="0.8" y2="1">
       <stop stop-color="#17271f"/><stop offset=".48" stop-color="#0d1b14"/><stop offset="1" stop-color="#17291e"/>
@@ -26,66 +26,28 @@
       <feColorMatrix in="offset" type="matrix" values="0 0 0 0 .11 0 0 0 0 .15 0 0 0 0 .08 0 0 0 .42 0" result="shadow"/>
       <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="part-highlight" x="-.1" y="-.1" width="1.2" height="1.2">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
-      <feOffset dy="3" result="offset"/>
-      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
-      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
     <clipPath id="green-surface">
       <path d="M103 79L1034 79L1238 226L258 226Z"/>
     </clipPath>
-    <mask id="green-object-cutouts" x="0" y="0" width="2534" height="1082" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"><rect width="2534" height="1082" fill="#fff"/><ellipse cx="264" cy="145" rx="18" ry="40" fill="#000"/><circle cx="868" cy="174" r="21" fill="#000"/></mask>
     <clipPath id="display-window">
       <rect x="1860" y="239" width="603" height="491" rx="14"/>
     </clipPath>
-    <clipPath id="clip-mat">
-      <path d="M14 48L1082 47L1332 228L241 299Z"/>
-    </clipPath>
-    <clipPath id="clip-plate">
-      <path d="M16 421L1091 420L1322 622L253 661Z"/>
-    </clipPath>
-    <clipPath id="clip-base">
-      <path d="M17 806L1092 805L1322 1039L251 1051Z"/>
-    </clipPath>
-    <clipPath id="clip-drive">
-      <path d="M92 675L1223 675L1223 1005L92 1005Z"/>
-    </clipPath>
-    <clipPath id="clip-console">
-      <rect x="1750" y="150" width="784" height="900" rx="10"/>
-    </clipPath>
     <style>
-      .scene-photo{transition:opacity .25s ease}
-      .interactive-part{opacity:0;cursor:pointer;pointer-events:all;transition:opacity .24s ease,transform .32s cubic-bezier(.2,.65,.3,1),filter .24s ease;transform-box:fill-box;transform-origin:center;outline:none}
-      .interactive-part:hover,.interactive-part:focus{opacity:1;filter:url(#part-highlight)}
-      .interactive-scene:has(.interactive-part:hover) .scene-photo,.interactive-scene:has(.interactive-part:focus) .scene-photo{opacity:.5}
-      .interactive-scene:has(.interactive-part:hover) .interactive-part:not(:hover),.interactive-scene:has(.interactive-part:focus) .interactive-part:not(:focus){opacity:0}
-      .part-mat:hover,.part-mat:focus{transform:translate(-5px,-3px)}
-      .part-plate:hover,.part-plate:focus{transform:translate(5px,-3px)}
-      .part-drive:hover,.part-drive:focus{transform:translate(-4px,4px)}
-      .part-base:hover,.part-base:focus{transform:translate(4px,4px)}
-      .part-console:hover,.part-console:focus{transform:translate(4px,0)}
       .hill-effect{opacity:0;pointer-events:none;transition:opacity .32s ease}
       .surface-frame{opacity:0;transition:opacity 850ms ease-in-out}
       .hill-shape{transition:transform .4s cubic-bezier(.2,.65,.3,1)}
       .servo-lever{transform-box:fill-box;transform-origin:50% 97%;transition:transform .48s cubic-bezier(.2,.65,.3,1)}
       .interactive-scene.show-hills .hill-effect{opacity:.93}
-      @media(prefers-reduced-motion:reduce){.interactive-part,.hill-shape,.servo-lever,.scene-photo{transition:none!important}.hill-effect{transition:none!important}.interactive-scene.show-hills .hill-effect{opacity:.93}}
+      @media(prefers-reduced-motion:reduce){.hill-shape,.servo-lever{transition:none!important}.hill-effect{transition:none!important}.interactive-scene.show-hills .hill-effect{opacity:.93}}
     </style>
-    <image id="render-reference" href="golf-simulator-realistic-render.png" x="0" y="0" width="2534" height="1082"/>
   </defs>
 
   <g class="interactive-scene">
-    <image class="scene-photo" href="golf-simulator-realistic-render.png" x="0" y="0" width="2534" height="1082"/>
-    <g class="interactive-part part-mat" tabindex="0" role="group" aria-label="Putting mat with raised artificial rough" clip-path="url(#clip-mat)"><use href="#render-reference"/></g>
-    <g class="interactive-part part-plate" tabindex="0" role="group" aria-label="Perforated middle support plate" clip-path="url(#clip-plate)"><use href="#render-reference"/></g>
-    <g class="interactive-part part-drive" tabindex="0" role="group" aria-label="Twelve servo motors and attached lift arms" clip-path="url(#clip-drive)"><use href="#render-reference"/></g>
-    <g class="interactive-part part-base" tabindex="0" role="group" aria-label="Lower base plate with a three-by-four servo grid" clip-path="url(#clip-base)"><use href="#render-reference"/></g>
-    <g class="interactive-part part-console" tabindex="0" role="group" aria-label="Edge-mounted LCD and Seeeduino Lotus controller" clip-path="url(#clip-console)"><use href="#render-reference"/></g>
+    <image href="golf-simulator-realistic-render.png" x="0" y="0" width="2534" height="1082"/>
 
     <!-- Clear the reference render's static lift rods so the animated rods stay attached to each servo. -->
 
-    <g class="hill-effect" clip-path="url(#green-surface)" mask="url(#green-object-cutouts)">
+    <g class="hill-effect" clip-path="url(#green-surface)">
       <image id="surface-image-a" class="surface-frame" x="0" y="0" width="2534" height="1082" preserveAspectRatio="none" opacity="0"/>
       <image id="surface-image-b" class="surface-frame" x="0" y="0" width="2534" height="1082" preserveAspectRatio="none" opacity="0"/>
     </g>
@@ -118,11 +80,11 @@
       </g>
     </g>
 
-    <g id="preview-green" class="preview-button" role="button" tabindex="0" style="display:none" aria-label="Preview a green from the twelve servo angle values">
+    <g id="preview-green" class="preview-button" role="button" tabindex="0" style="display:none" aria-label="Preview a new green from the twelve servo angle values">
       <circle cx="51" cy="45" r="34" fill="#202723" stroke="#101512" stroke-width="4"/>
       <circle cx="51" cy="39" r="23" fill="#ab4a32" stroke="#e6b5a2" stroke-width="3"/>
-      <path d="M44 50V28L62 39Z" fill="#fffaf4"/>
-      <text x="98" y="47" fill="#252b27" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">PREVIEW A GREEN</text>
+      <path d="M59 32A13 13 0 1 0 62 44M59 32V24M59 32H51" fill="none" stroke="#fffaf4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="98" y="47" fill="#252b27" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="1.2">PREVIEW A NEW GREEN</text>
       <text x="98" y="68" fill="#656b64" font-family="Arial,sans-serif" font-size="12">Press to move the arms and shape the green</text>
     </g>
   </g>
@@ -165,6 +127,23 @@
           const textureWidth = sourceImage.naturalWidth * fit;
           const textureHeight = sourceImage.naturalHeight * fit;
           sourceContext.drawImage(sourceImage, (sourceCanvas.width - textureWidth) / 2, (sourceCanvas.height - textureHeight) / 2, textureWidth, textureHeight);
+          // Rebuild the preview texture with a ball 20% smaller than the previous preview.
+          const originalTexture = document.createElementNS(htmlNs, 'canvas');
+          originalTexture.width = sourceCanvas.width;
+          originalTexture.height = sourceCanvas.height;
+          originalTexture.getContext('2d').drawImage(sourceCanvas, 0, 0);
+          const ballPatch = document.createElementNS(htmlNs, 'canvas');
+          ballPatch.width = ballPatch.height = 48;
+          const patchContext = ballPatch.getContext('2d');
+          patchContext.drawImage(originalTexture, 800, 150, 48, 48, 0, 0, 48, 48);
+          patchContext.globalCompositeOperation = 'destination-in';
+          const feather = patchContext.createRadialGradient(24, 24, 15, 24, 24, 24);
+          feather.addColorStop(0, '#fff');
+          feather.addColorStop(1, 'transparent');
+          patchContext.fillStyle = feather;
+          patchContext.fillRect(0, 0, 48, 48);
+          sourceContext.drawImage(ballPatch, 844, 150);
+          sourceContext.drawImage(originalTexture, 850, 156, 36, 36, 855.76, 161.76, 24.48, 24.48);
           resolve();
         };
         sourceImage.onerror = reject;
@@ -449,14 +428,6 @@
         for (let column = 0; column <= columns; column += 8) {
           drawGridLine(Array.from({ length: rows + 1 }, (_, row) => index(column, row)));
         }
-        // Keep the original ball and flag from the source render; do not bend copies of them with the turf texture.
-        ctx.save();
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.ellipse(865, 181, 34, 32, 0, 0, Math.PI * 2);
-        ctx.ellipse(265, 151, 15, 40, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
       };
 
       const preview = async () => {
