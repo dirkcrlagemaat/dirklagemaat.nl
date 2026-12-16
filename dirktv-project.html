@@ -44,7 +44,7 @@
         <div class="case-copy">
           <h2>A portable computer that adapts to the screen in front of you</h2>
           <p>DirkTV starts with a Raspberry Pi 5 running a desktop operating system. It remains a general-purpose computer you can carry with you and connect to a monitor or television; media streaming is one use for it, not the whole device.</p>
-          <p>Version 0.4 adds a phone remote, wireless setup, supporting services and a spacedesk receiver to Debian 13 (Trixie) / Raspberry Pi OS 64-bit on ARM64. The Pi 5 is recommended; the package has not yet been fully validated on the entry-level 2 GB model.</p>
+          <p>Version 0.4 adds a phone remote, wireless setup, supporting services and a spacedesk receiver to Debian 13 (Trixie) / Raspberry Pi OS 64-bit on ARM64. The Pi 5 8 GB is recommended; the package has not yet been fully validated on an entry-level 2 GB model.</p>
           <div class="dirktv-feature-grid" aria-label="DirkTV system features">
             <article class="dirktv-feature"><span class="dirktv-feature-num">01</span><h3>iPhone remote</h3><p>A browser-based control panel on port 8765. ydotool translates pointer movement, clicks, scrolling, text entry and window controls into desktop input; Squeekboard adds an on-screen keyboard.</p></article>
             <article class="dirktv-feature"><span class="dirktv-feature-num">02</span><h3>On-demand apps</h3><p>Choose a configured service to open Firefox in kiosk mode. Firefox does not launch automatically at startup.</p></article>
@@ -97,14 +97,14 @@
         <div class="case-label"><span class="eyebrow">04 / One tap to a laptop second screen</span></div>
         <div class="case-copy">
           <h2>Give the TV a second job</h2>
-          <p>DirkTV v0.4 adds a spacedesk receiver to the Raspberry Pi. With the Pi connected to a TV or monitor over HDMI, its receiver can display the extended screen from a Windows laptop, turning that TV or monitor into a second laptop display.</p>
+          <p>DirkTV v0.4 adds a spacedesk client to the Raspberry Pi. With the Pi connected to a TV or monitor over HDMI, it can display the extended screen from a Windows laptop, turning that TV or monitor into a second laptop display.</p>
           <p>The setup is designed for quick access: start the viewer from the iPhone remote, and Chromium opens it fullscreen on the Pi. When the Windows spacedesk driver is available again, the receiver retries the connection while the viewer remains open. Use “Terug naar DirkTV” to close the viewer and return to the Pi's normal screen.</p>
           <ol class="dirktv-install-steps">
             <li><span>01</span><div><h3>Install the Windows spacedesk driver</h3><p>The laptop must run the spacedesk Windows driver and be reachable by the Raspberry Pi on the network.</p></div></li>
             <li><span>02</span><div><h3>Set the laptop name during Pi setup</h3><p>The installer asks for the Windows computer name (default: <code>Lenovo-Dirk</code>) so the Pi can find the right driver without a fixed laptop IP address.</p></div></li>
             <li><span>03</span><div><h3>Start the viewer</h3><p>Connect the laptop to the DirkTV network, then tap <strong>“Tweede scherm starten”</strong> on the iPhone remote. The viewer opens fullscreen on the screen attached to the Pi.</p></div></li>
           </ol>
-          <div class="dirktv-note"><strong>Implementation note:</strong> The package includes an unofficial, reverse-engineered Linux client for the spacedesk protocol; it is not official spacedesk software. The viewer is not opened automatically at boot, and the full v0.4 package has not been validated on a clean Raspberry Pi 5 2 GB.</div>
+          <div class="dirktv-note"><strong>MacBook compatibility:</strong> spacedesk lists a primary-machine driver for macOS 14.4 and later, currently in beta. DirkTV v0.4 is configured around a Windows computer name, and its unofficial, reverse-engineered Linux client has not been verified with the macOS driver. Windows is the intended host for this release; MacBook support remains unconfirmed. See the <a href="https://manual.spacedesk.net/SystemRequirements.html" target="_blank" rel="noopener">spacedesk system requirements ↗</a>. The viewer is not opened automatically at boot.</div>
         </div>
       </section>
       <section class="case-section">
@@ -118,7 +118,7 @@
             <li><span>03</span><div><h3>Restart and connect</h3><p>After installation and reboot, connect the iPhone to the DirkTV hotspot and open the remote or Wi-Fi setup page.</p></div></li>
             <li><span>04</span><div><h3>Link optional remote access</h3><p>Run <code>sudo tailscale up</code> once on the Pi and sign in on both the Pi and iPhone to the same Tailscale network.</p></div></li>
           </ol>
-          <div class="dirktv-note"><strong>Project status:</strong> v0.4 is a reproducible installation base, not a fully validated product release. The complete package has not yet been tested on a clean Raspberry Pi 5 2 GB. App playback, AirPlay/DRM, Wi-Fi and spacedesk behaviour depend on the device, network and service.</div>
+          <div class="dirktv-note"><strong>Project status:</strong> v0.4 is a reproducible installation base, not a fully validated product release. The complete package has been tested on a Raspberry Pi 5 8 GB. App playback, AirPlay/DRM, Wi-Fi and spacedesk behaviour depend on the device, network and service.</div>
         </div>
       </section>
       <section class="case-section">
