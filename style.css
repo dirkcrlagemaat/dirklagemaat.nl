@@ -145,6 +145,7 @@
 .dirktv-feature-num{display:block;color:var(--accent);font-size:10px;letter-spacing:.1em;margin-bottom:20px}
 .dirktv-feature h3{font-size:19px;margin:0 0 8px}
 .dirktv-feature p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.dirktv-feature:last-child:nth-child(odd){grid-column:1/-1}
 .dirktv-remote-layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);align-items:center;gap:32px;margin-top:30px}
 .dirktv-phone-figure{min-width:0;margin:0;padding:24px 16px 18px;background:var(--panel)}
 .dirktv-phone{width:min(310px,100%);margin:0 auto;padding:10px;border:5px solid #222823;border-radius:34px;background:#222823;box-shadow:0 18px 42px rgba(37,43,39,.14)}
