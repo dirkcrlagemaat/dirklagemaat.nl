@@ -234,3 +234,9 @@
 .golf-preview-control:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 .golf-preview-control:disabled{opacity:.55;cursor:wait}
 .golf-preview-icon{display:inline-flex;flex:0 0 22px;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid currentColor;border-radius:50%;font-size:16px;line-height:1}
+.cookware-hero-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch;margin:25px 0 30px}
+.cookware-hero-panel{height:clamp(360px,36vw,480px);display:flex;flex-direction:column;min-width:0;padding:24px;background:var(--panel)}
+.cookware-hero-image{width:100%;flex:1;min-height:0;display:grid;place-items:center}
+.cookware-hero-image img{width:auto;height:clamp(200px,24vw,300px);max-width:100%;max-height:100%;margin:auto;object-fit:contain}
+.cookware-hero-panel figcaption{flex:0 0 auto;padding-top:16px}
+@media(max-width:700px){.cookware-hero-pair{grid-template-columns:1fr}.cookware-hero-panel{height:clamp(340px,65vw,480px)}}
